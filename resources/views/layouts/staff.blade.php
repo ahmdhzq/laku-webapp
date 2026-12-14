@@ -19,7 +19,7 @@
         </form>
     </header>
 
-    <main class="mx-auto max-w-[1280px] p-6">
+    <main class="mx-auto max-w-[1280px] p-6 lg:max-w-5xl">
         @if (session('status'))
             <p role="status" class="mb-4 rounded-lg bg-primary-soft px-4 py-2 text-sm text-primary">{{ session('status') }}</p>
         @endif

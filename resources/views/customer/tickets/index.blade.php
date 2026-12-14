@@ -3,16 +3,16 @@
 @section('title', 'Tiket saya')
 
 @section('top')
-    <x-ui.top-bar title="Tiket saya" />
+    <x-ui.top-bar title="Tiket saya" class="lg:static lg:mx-auto lg:w-full lg:max-w-2xl" />
 @endsection
 
 @section('content')
-    <nav class="flex gap-2 px-4 pt-3" aria-label="Jenis tiket">
+    <nav class="flex gap-2 px-4 pt-3 lg:mx-auto lg:w-full lg:max-w-2xl" aria-label="Jenis tiket">
         <a href="{{ route('tickets.index', ['tab' => 'aktif']) }}"><x-ui.chip :active="$tab === 'aktif'">Aktif</x-ui.chip></a>
         <a href="{{ route('tickets.index', ['tab' => 'riwayat']) }}"><x-ui.chip :active="$tab === 'riwayat'">Riwayat</x-ui.chip></a>
     </nav>
 
-    <div class="px-4 py-2">
+    <div class="px-4 py-2 lg:mx-auto lg:w-full lg:max-w-2xl">
         @forelse ($tab === 'riwayat' ? $history : $active as $order)
             <a href="{{ route('order.show', $order->ulid) }}" class="flex items-center justify-between gap-3 border-b border-dashed border-line py-3">
                 <span class="min-w-0">

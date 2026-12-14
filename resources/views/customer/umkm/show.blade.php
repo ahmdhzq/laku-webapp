@@ -2,12 +2,16 @@
 
 @section('title', $umkm->name)
 
+@section('body-class', 'lg:mx-auto lg:w-full lg:max-w-6xl lg:flex-row lg:items-start')
+
 @section('top')
-    <x-ui.top-bar :title="$umkm->name" :back="route('home')" />
+    <x-ui.top-bar :title="$umkm->name" :back="route('home')" class="lg:hidden" />
 @endsection
 
 @section('content')
-    <x-ui.photo :path="$umkm->cover_path" :alt="$umkm->name" class="h-44 w-full rounded-none!" />
+    <div class="lg:px-4 lg:pt-4">
+        <x-ui.photo :path="$umkm->cover_path" :alt="$umkm->name" class="h-44 w-full rounded-none! lg:h-64 lg:rounded-photo!" />
+    </div>
 
     <div class="px-4 py-4">
         <h2 class="text-[15px] font-bold">{{ $umkm->name }}</h2>

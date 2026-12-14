@@ -1,13 +1,14 @@
 @props(['umkm', 'menus', 'disabled' => false])
 
-{{-- Bar pesan + bottom sheet ringkasan. Harga dihitung ulang di server saat dikirim. --}}
+{{-- Ponsel: bar pesan + bottom sheet. lg ke atas: panel ringkasan menempel di kolom kanan.
+    Harga dihitung ulang di server saat dikirim. --}}
 <div x-data="{ open: {{ $errors->any() ? 'true' : 'false' }}, sending: false }"
     x-init="$store.cart.load({{ \Illuminate\Support\Js::from($umkm->slug) }}, {{ \Illuminate\Support\Js::from($menus->where('is_available', true)->map->only(['id', 'name', 'price'])->values()) }})"
-    class="sticky bottom-0 z-10">
+    class="sticky bottom-0 z-10 lg:top-14 lg:bottom-auto lg:w-96 lg:shrink-0 lg:py-4 lg:pr-4">
     @if ($disabled)
-        <p class="border-t border-line bg-white px-4 py-3 text-center text-sm font-bold text-muted">Warung sedang tidak menerima pesanan</p>
+        <p class="border-t border-line bg-white px-4 py-3 text-center text-sm font-bold text-muted lg:rounded-xl lg:border">Warung sedang tidak menerima pesanan</p>
     @else
-        <div x-show="$store.cart.count > 0" x-cloak class="border-t border-line bg-white p-3">
+        <div x-show="$store.cart.count > 0" x-cloak class="border-t border-line bg-white p-3 lg:hidden">
             <button type="button" x-on:click="open = true"
                 class="flex min-h-12 w-full items-center justify-between rounded-xl bg-primary px-4 text-sm font-bold text-white">
                 <span><span x-text="$store.cart.count"></span> item · <span x-text="$store.cart.rupiah($store.cart.total)"></span></span>
@@ -23,6 +24,10 @@
                     @endforeach
                 </ul>
             @endif
+
+            <p x-show="$store.cart.count === 0" x-cloak class="hidden pb-2 text-xs text-muted lg:block">
+                Keranjang masih kosong. Tambah menu dengan tombol +.
+            </p>
 
             <form method="POST" action="{{ route('order.store', $umkm) }}" x-on:submit="sending = true">
                 @csrf
