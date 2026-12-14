@@ -1,0 +1,36 @@
+# Fitur: Dapur
+
+## Definisi
+Papan antrean untuk dapur yang menampilkan pesanan yang harus dimasak dan tombol "Siap".
+Untuk UTS: **tampilan statis dengan data tiruan**. Versi nyata dan realtime dikerjakan di Tugas 2.
+
+## Pemilik
+Bintang (branch `feature/dapur-statis`). Fase 2: logika oleh Haziq dengan Reverb.
+
+## Layar desain
+`dapur-08-papan.png` di `docs/design/`.
+
+## Rute
+| Rute | Nama | Controller |
+|---|---|---|
+| `GET /dapur` | `dapur.index` | `Staff\DapurController@index` |
+
+## Data yang tersedia
+Untuk UTS tidak ada data nyata. Gunakan array tiruan di dalam view dengan komentar `{{-- DATA TIRUAN: ganti di Fase 2 --}}`.
+Bentuk data yang akan dipakai Fase 2: daftar pesanan `dimasak` warung itu dengan `queue_code`, `items`, `placed_at`.
+Komponen: layout `staff`, `x-ui.badge`, `x-ui.button`.
+
+## File milik fitur ini
+- `resources/views/staff/dapur/*`
+
+## Kriteria selesai
+- [ ] Papan menampilkan kolom "Dimasak" dan "Siap diambil" dengan kartu pesanan tiruan
+- [ ] Kartu memuat nomor antrean, daftar item, dan waktu tunggu
+- [ ] Tombol "Siap" tampil (belum berfungsi di UTS) dan jelas bertanda data tiruan di kode
+- [ ] Tampilan sama dengan desain 08 pada lebar 1280 px
+
+## Tes wajib
+- [ ] `Feature/DapurPageTest`: halaman `/dapur` hanya bisa dibuka peran `dapur` dan `owner`
+
+## Di luar cakupan
+Pembaruan realtime, data nyata, perubahan status dari dapur (Tugas 2).
