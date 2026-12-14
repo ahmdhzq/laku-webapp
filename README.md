@@ -6,33 +6,63 @@ dan mendapat tiket antrean elektronik.
 Baca dulu: [`CLAUDE.md`](CLAUDE.md), [`docs/PROJECT.md`](docs/PROJECT.md),
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), dan [`docs/features/`](docs/features/README.md).
 
+Anggota tim: mulai dari [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md).
+
 ## Prasyarat
 
-- PHP 8.4 atau lebih baru karena Pest 5 (dengan `pdo_mysql` dan `pdo_sqlite`)
+- PHP 8.4 atau lebih baru karena Pest 5 (dengan `pdo_mysql` dan `pdo_sqlite`). Cek: `php -v`
 - Composer 2
 - Node.js 22.12 atau lebih baru (CI memakai 24) dan npm
-- MySQL, dengan basis data kosong bernama `laku`
+- MySQL yang sedang berjalan
+- Git
 
-## Menjalankan
+Cara mudah: [Laravel Herd](https://herd.laravel.com) untuk PHP, Composer, dan Node; [DBngin](https://dbngin.com) untuk MySQL.
 
-```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-mysql -u root -e "CREATE DATABASE laku"   # sesuaikan DB_USERNAME dan DB_PASSWORD di .env
-php artisan migrate --seed
-npm run dev          # terminal 1
-php artisan serve    # terminal 2
-```
+## Menjalankan pertama kali
+
+1. Ambil kode (repo privat: undangannya harus sudah diterima):
+
+   ```bash
+   git clone https://github.com/ahmdhzq/laku-webapp.git
+   cd laku-webapp
+   ```
+
+2. Pasang dependensi dan buat `.env`:
+
+   ```bash
+   composer install
+   npm install
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+3. Buka `.env`, lalu isi:
+   - `SEED_STAFF_PASSWORD`: kata sandi pilihanmu untuk semua akun staf contoh. **Isi sebelum langkah 5.**
+     Bila kosong, seeder membuat kata sandi acak yang hanya ditampilkan sekali di konsol.
+   - `DB_USERNAME` dan `DB_PASSWORD`: sesuai MySQL di laptopmu (Herd dan DBngin biasanya `root` tanpa kata sandi).
+
+4. Buat basis data kosong bernama `laku`, lewat terminal atau aplikasi seperti TablePlus:
+
+   ```bash
+   mysql -u root -e "CREATE DATABASE laku"   # tambahkan -p bila root memakai kata sandi
+   ```
+
+5. Buat tabel dan isi data contoh. Perintah ini **menghapus seluruh isi** basis data `laku` lalu mengisinya ulang:
+
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+6. Jalankan di dua terminal, biarkan keduanya tetap terbuka:
+
+   ```bash
+   npm run dev          # terminal 1
+   php artisan serve    # terminal 2
+   ```
 
 Buka <http://localhost:8000>. Halaman staf ada di `/masuk`.
 
 Akun contoh berbentuk `{owner|kasir|dapur}.{slug-warung}@example.test`, misalnya `kasir.warung-bu-sari@example.test`.
-
-**Kata sandi akun staf:** `SEED_STAFF_PASSWORD` harus diisi di `.env` sebelum `php artisan migrate:fresh --seed`
-(perintah itu menghapus seluruh isi basis data lalu mengisinya ulang). Bila kosong, seeder membuat kata sandi acak
-yang hanya ditampilkan sekali di konsol.
 
 **Jam buka:** warung pada data contoh buka antara 07.00 dan 23.00 (berbeda tiap warung). Di luar jam buka,
 pemesanan nonaktif.
@@ -46,7 +76,8 @@ composer test   # Pest, SQLite memori
 composer lint   # Laravel Pint (periksa saja; perbaiki dengan vendor/bin/pint)
 ```
 
-Tes konkurensi nomor antrean butuh MySQL dan basis data khusus tes. Tes ini menghapus isi basis data tersebut.
+Tes konkurensi nomor antrean butuh MySQL dan basis data khusus tes. Tes ini menghapus isi basis data tersebut. Perintah di bawah untuk macOS dan Linux, dan
+tidak wajib sebelum membuat PR.
 
 ```bash
 mysql -u root -e "CREATE DATABASE laku_test"
