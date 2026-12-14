@@ -25,6 +25,7 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 ## File milik fitur ini
 - `resources/js/cart.js`
 - `resources/views/components/order/cart-sheet.blade.php`
+- `resources/views/components/ui/sheet.blade.php` (pemilik tampilan: hanya markup dan kelas Tailwind; props, slot, dan atribut Alpine tidak boleh berubah)
 - `app/Http/Controllers/Customer/OrderController.php` (method `store`)
 - `app/Http/Requests/StoreOrderRequest.php`
 
