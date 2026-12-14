@@ -18,8 +18,8 @@ mendapat tiket antrean. Penjelasan lengkap: [PROJECT.md](PROJECT.md).
 ## 2. Persiapan laptop (sekali saja)
 
 1. Terima undangan repo dari Haziq (lewat email atau notifikasi GitHub).
-2. Ikuti README: [Memasang alat](../README.md#memasang-alat-sekali-saja) lalu
-   [Menjalankan pertama kali](../README.md#menjalankan-pertama-kali), untuk Mac atau Windows.
+2. Penuhi [Syarat](../README.md#syarat) di README (boleh pakai alat apa saja; **MySQL wajib untuk semua anggota**),
+   lalu ikuti [Menjalankan pertama kali](../README.md#menjalankan-pertama-kali).
 3. Di terminal, di folder proyek, jalankan `composer test`. Hasilnya harus lulus sebelum kamu mulai.
 4. Ambil gambar desain fiturmu: **dikirim Haziq lewat grup WhatsApp**. Simpan di folder di luar proyek. Belum ada?
    Minta ke Haziq.
@@ -367,16 +367,16 @@ Lalu: di VS Code buat folder `data` di dalam `database/seeders`, buat berkas `um
 dengan `php artisan migrate:fresh --seed` (menghapus isi basis data di laptopmu) lalu `composer test`. Error?
 Salin pesannya ke AI.
 
-### Lovita (b): uji manual MT-01 sampai MT-14
+### Lovita (b): uji manual MT-01 sampai MT-15
 
 **Kirim ke AI:** `docs/TESTING.md`, ditambah salinan teks bagian 7 panduan ini.
 
 **Prompt**
 
 ```text
-Pandu saya menjalankan uji manual MT-01 sampai MT-14 di docs/TESTING.md. Saya tidak bisa coding.
+Pandu saya menjalankan uji manual MT-01 sampai MT-15 di docs/TESTING.md. Saya tidak bisa coding.
 Beri satu skenario per giliran, dengan langkah bernomor yang sederhana, lalu tunggu laporan saya.
-Untuk MT-07, MT-08, MT-11, MT-12, dan MT-13 ikuti cara di bagian 7 panduan yang saya kirim.
+Untuk MT-07, MT-08, MT-11, MT-12, MT-13, dan MT-15 ikuti cara di bagian 7 panduan yang saya kirim.
 Catat hasil persis seperti yang saya laporkan. Jangan mengisi hasil yang belum saya coba.
 Yang gagal ditulis gagal, dicentang tidak, dan dimasukkan ke bagian "Hasil yang belum berhasil".
 Yang belum bisa diuji karena layarnya belum jadi ditulis "belum bisa diuji" beserta alasannya.
@@ -410,11 +410,16 @@ Untuk layar 09, batalkan pesanan baru dengan tombol "Batalkan pesanan" di halama
 
 **Pengujian manual**
 
-Catat apa adanya di [TESTING.md](TESTING.md). MT-05 sampai MT-09 membutuhkan layar kasir: jalankan setelah PR Irsyad
+Catat apa adanya di [TESTING.md](TESTING.md). MT-05 sampai MT-09 dan MT-15 membutuhkan layar kasir: jalankan setelah PR Irsyad
 masuk `main`. Aplikasi harus berjalan (README, langkah 7).
 
 - **MT-07 dan MT-08:** buat beberapa pesanan dari halaman warung, lalu proses dengan akun kasir warung itu. Untuk
   MT-08 masuk juga dengan akun kasir warung lain dan pastikan pesanan tadi tidak terlihat.
+- **MT-15 (estimasi 3 pesanan):** mulai dengan antrean kosong di Warung Bu Sari (rata-rata 6 menit per pesanan).
+  Buat tiga pesanan dengan jumlah item berbeda (misalnya 1, 3, dan 5 porsi), buka tiket masing-masing di tab terpisah,
+  lalu konfirmasi berurutan dengan akun kasirnya. Perkiraan yang benar: **±6, ±12, ±18 menit**. Tandai pesanan pertama
+  "Siap": tanpa muat ulang, dua tiket lainnya menjadi **±6 dan ±12 menit**. Perkiraan dihitung dari jumlah pesanan di
+  depan, bukan jumlah porsi.
 - **MT-11 (kedaluwarsa):** buat satu pesanan dan biarkan belum dikonfirmasi. Tidak perlu mengubah pengaturan apa pun.
   Jalankan `php artisan tinker`, tempel baris pertama, ketik `exit`, lalu jalankan perintah kedua:
 
