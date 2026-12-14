@@ -35,8 +35,9 @@ Semua uji manual dan bukti UTS memakai MySQL.
 | (2) Estimasi dengan 3 pesanan bersamaan, beban dapur berbeda | MT-15; MT-07 sebagai pendukung |
 | (3) Status berubah otomatis tanpa muat ulang | MT-06 (menjadi `A-001`) dan MT-09 (menjadi "Siap diambil") |
 
-"Beban dapur" berarti jumlah pesanan yang sedang dimasak di depan suatu pesanan (0, 1, dan 2). Jumlah porsi tidak
-ikut dihitung.
+Teks proposal dan definisi beban dapur ada di [PROJECT.md](PROJECT.md#9-acuan-proposal). Di aplikasi saat ini,
+konfirmasi dilakukan kasir, dan tombol "Siap" ada di halaman kasir karena layar dapur masih statis. Proposal
+menyebut staf dapur untuk uji 3, jadi tulis hal ini apa adanya saat melaporkan hasil.
 
 ### Skenario
 
@@ -60,7 +61,42 @@ di luar jam itu sebagian atau semua warung tidak menerima pesanan. Jam ini berub
 | MT-12 | Warung tutup | Ubah jam buka warung jadi lewat, buka halaman warung | Tombol pesan nonaktif atau ditolak | | - [ ] |
 | MT-13 | Harga dimanipulasi | Ubah harga di DevTools sebelum kirim | Total di server tetap harga database | | - [ ] |
 | MT-14 | Layar kecil | Buka semua layar pelanggan di lebar 390 px | Tidak ada teks atau tombol terpotong | | - [ ] |
-| MT-15 | Estimasi 3 pesanan bersamaan | Antrean Warung Bu Sari kosong (rata-rata 6 menit). Buat 3 pesanan berisi 1, 3, dan 5 porsi, konfirmasi berurutan, lalu tandai pesanan pertama "Siap" | Perkiraan ±6, ±12, ±18 menit. Setelah yang pertama siap, dua lainnya menjadi ±6 dan ±12 tanpa muat ulang | | - [ ] |
+| MT-15 | Estimasi 3 pesanan pada beban dapur berbeda | Ikuti **Rincian MT-15** di bawah tabel: tiga pesanan dikonfirmasi saat 0, 2, dan 4 pesanan sedang dimasak | Nomor berurutan A-001, A-003, A-005 dengan perkiraan ±6, ±18, ±30 menit | | - [ ] |
+
+### Rincian MT-15
+
+**Persiapan.** Antrean Warung Bu Sari harus kosong. `php artisan migrate:fresh --seed` mengosongkannya (menghapus semua
+data di laptopmu). Rata-rata menit warung ini 6.
+
+**Langkah.** Tiap pesanan dibuat dari halaman warung, lalu langsung dikonfirmasi di layar kasir, berurutan:
+
+1. **Pesanan A** (dapur kosong).
+2. Satu pesanan pengisi.
+3. **Pesanan B** (2 pesanan sedang dimasak di depannya).
+4. Satu pesanan pengisi lagi.
+5. **Pesanan C** (4 pesanan sedang dimasak di depannya).
+
+Buka tiket A, B, dan C di tiga tab.
+
+**Hasil yang diharapkan:** urutan nomor sesuai urutan konfirmasi, dan perkiraan = (dimasak di depan + 1) × 6.
+
+| Pesanan | Dimasak di depan | Nomor | Perkiraan | Setelah A ditandai "Siap" |
+|---|---|---|---|---|
+| A | 0 | A-001 | ±6 menit | Siap diambil |
+| B | 2 | A-003 | ±18 menit | ±12 menit |
+| C | 4 | A-005 | ±30 menit | ±24 menit |
+
+**Cara membuktikan** (tangkapan layar, simpan di luar repo, tanpa kata sandi):
+
+1. Tiket A, B, dan C sebelum ada yang siap: terlihat nomor, perkiraan, dan "… pesanan di depanmu".
+2. Data pesanan: jalankan `php artisan tinker`, tempel baris di bawah, lalu ambil tangkapan hasilnya.
+3. Tandai A "Siap", jangan muat ulang, tunggu sekitar 10 detik, lalu ambil tiket B dan C lagi.
+
+```php
+App\Models\Order::whereNotNull('queue_number')->orderBy('queue_number')->get()->map(fn ($o) => $o->queue_number.' '.$o->payment_code.' '.$o->status->value.' '.$o->confirmed_at->format('H:i:s'))->all();
+```
+
+Layar kasir belum jadi? Tulis "belum bisa diuji" di kolom Hasil aktual.
 
 ## 3. Hasil yang belum berhasil (wajib diisi jujur)
 
