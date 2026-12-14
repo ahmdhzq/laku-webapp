@@ -24,4 +24,7 @@ return [
     'guest_cookie' => 'laku_guest',
     'guest_cookie_days' => 30,
 
+    // Kata sandi akun staf contoh saat seeding. Kosong = dibuat acak.
+    'seed_staff_password' => env('SEED_STAFF_PASSWORD'),
+
 ];
