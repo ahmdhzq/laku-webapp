@@ -3,6 +3,8 @@
 LAKU (Layanan Antrian Kuliner UMKM) adalah platform web antrean dan pemesanan untuk banyak warung UMKM.
 Pelanggan memesan dari HP, membayar tunai di kasir, dan mendapat tiket antrean elektronik.
 
+Anggota tim: persiapan, alur git, dan pemecahan masalah ada di `docs/PANDUAN-TIM.md`.
+
 Baca dulu: `docs/PROJECT.md` (apa dan kenapa), `docs/ARCHITECTURE.md` (struktur final),
 `docs/features/README.md` dan dokumen fitur yang sedang kamu kerjakan.
 Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.

@@ -25,6 +25,8 @@ mendapat tiket antrean. Penjelasan lengkap: [PROJECT.md](PROJECT.md).
 4. Ikuti **Menjalankan pertama kali** di [README](../README.md). Jangan lupa mengisi `SEED_STAFF_PASSWORD`.
 5. Pastikan `composer test` hijau sebelum mulai.
 
+Ada yang gagal? Lihat [Pemecahan masalah](#8-pemecahan-masalah).
+
 ## 3. Alur kerja harian
 
 Mulai fitur baru (ganti `feature/kasir` dengan branch-mu):
@@ -77,6 +79,12 @@ Muncul `CONFLICT`? Jangan menebak. Jalankan `git merge --abort`, lalu kabari Haz
 
 Jalankan AI di dalam folder repo. Untuk fitur kedua, pakai percakapan baru.
 
+**AI tanpa akses repo (chat di web)** tidak bisa membaca berkas apa pun di laptopmu. Sebelum menempel prompt, beri
+isi [CLAUDE.md](../CLAUDE.md), dokumen fiturmu di `docs/features/`, [aturan fitur](features/README.md), bagian
+[arsitektur](ARCHITECTURE.md) yang relevan (minimal bagian 3, 8, dan 9), dan isi berkas yang akan diubah.
+AI seperti itu juga tidak bisa menjalankan perintah: salin hasilnya ke berkas, lalu jalankan sendiri
+`composer lint`, `composer test`, commit, push, dan buat PR (bagian 3).
+
 **Irsyad**
 
 ```text
@@ -116,11 +124,12 @@ Baca CLAUDE.md, docs/ARCHITECTURE.md, docs/features/README.md, dan docs/features
 Saya pemilik TAMPILAN. Buat branch feature/pesan-dan-keranjang dari main terbaru.
 Acuan tampilan adalah gambar desain yang saya tempelkan (03c Ringkasan dan bar pesan di 03 Menu warung);
 warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9. Bila gambarnya belum saya tempelkan, minta dulu.
-Hanya ubah markup dan kelas Tailwind di resources/views/components/order/cart-sheet.blade.php;
-selain itu hanya boleh mencentang dokumen fitur dan docs/PROGRESS.md.
+Hanya ubah markup dan kelas Tailwind di resources/views/components/order/cart-sheet.blade.php dan
+resources/views/components/ui/sheet.blade.php; selain itu hanya boleh mencentang dokumen fitur dan docs/PROGRESS.md.
+Di sheet.blade.php jangan mengubah props, slot, atau atribut Alpine.
 Jangan mengubah cart.js, controller, request, migrasi, model, Action, atau Service.
 Pertahankan form, atribut name, dan atribut x-*.
-Butuh perubahan di luar itu (mis. komponen x-ui.sheet): berhenti dan tulis permintaannya untuk Haziq.
+Butuh perubahan di luar itu: berhenti dan tulis permintaannya untuk Haziq.
 Tes wajib sudah ada (PlaceOrderValidationTest, OrderFlowTest): jaga tetap hijau tanpa mengubah tesnya.
 Jalankan composer lint dan composer test, cek pada lebar 390 px.
 Commit kecil tanpa baris Co-Authored-By, centang kriteria yang selesai, push branch, buat PR memakai template,
@@ -184,3 +193,41 @@ Untuk layar 09, batalkan pesanan baru dengan tombol "Batalkan pesanan" di halama
 - Semua nama, alamat, dan telepon harus rekaan. Foto di `database/seeders/images/` harus bebas hak cipta.
 - Cek dengan `php artisan migrate:fresh --seed`.
 - Pengujian manual dicatat apa adanya di [TESTING.md](TESTING.md). MT-05 sampai MT-09 menunggu layar kasir selesai.
+
+## 8. Pemecahan masalah
+
+**PHP lebih lama dari 8.4.** `composer install` atau `php artisan` menolak dengan pesan tentang versi PHP
+(`requires php ^8.4` atau `require a PHP version >= 8.4.1`). Cek `php -v`. Di Herd, pilih PHP 8.4, tutup terminal,
+buka lagi, lalu ulangi `composer install`.
+
+**MySQL belum menyala.** Muncul `SQLSTATE[HY000] [2002] Connection refused`. Nyalakan MySQL (di DBngin tekan Start;
+Homebrew: `brew services start mysql`). `Unknown database 'laku'` berarti basis datanya belum dibuat;
+`Access denied` berarti `DB_USERNAME` atau `DB_PASSWORD` di `.env` salah.
+
+**`SEED_STAFF_PASSWORD` kosong, jadi tidak bisa login staf.** Isi di `.env`, lalu jalankan
+`php artisan db:seed --class=StaffSeeder`. Perintah ini hanya mengganti kata sandi akun contoh; pesanan tidak hilang.
+
+**Pemesanan nonaktif.** Warung contoh hanya buka antara 07.00 dan 23.00 (berbeda tiap warung). Untuk mencoba di luar
+jam itu, di laptop sendiri jalankan `php artisan tinker` lalu:
+
+```php
+App\Models\UmkmOpeningHour::query()->update(['opens_at' => '00:00:00', 'closes_at' => '23:59:59']);
+```
+
+Kembalikan jam semula dengan `php artisan db:seed --class=UmkmSeeder`.
+
+**Port 8000 terpakai.** `php artisan serve` biasanya pindah sendiri ke 8001: buka alamat yang tertulis di terminal.
+Bisa juga dipilih: `php artisan serve --port=8001`.
+
+**`composer test` gagal di CI tetapi lulus di laptop.** Buka PR, tab **Checks**, dan baca langkah yang merah.
+Penyebab yang sering:
+
+- Ada berkas baru yang belum di-commit (cek `git status`).
+- Huruf besar-kecil nama berkas tidak cocok. Linux di CI membedakannya, macOS dan Windows biasanya tidak.
+- Tes bergantung pada isi `.env`, data di basis datamu, atau jam sekarang. CI memakai `.env.example` dan basis data
+  kosong. Buat data lewat factory dan kunci waktu dengan `$this->travelTo(...)`.
+- Yang merah langkah **Lint (Pint)**: jalankan `vendor/bin/pint`, lalu commit hasilnya.
+- Yang merah langkah **Build assets**: jalankan `npm run build` di laptop.
+
+Masih merah? Kirim tautan PR ke Haziq. Jangan menghapus atau melewati tes supaya hijau.
+
