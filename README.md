@@ -8,61 +8,196 @@ Baca dulu: [`CLAUDE.md`](CLAUDE.md), [`docs/PROJECT.md`](docs/PROJECT.md),
 
 Anggota tim: mulai dari [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md).
 
-## Prasyarat
+## Yang dibutuhkan
 
-- PHP 8.4 atau lebih baru karena Pest 5 (dengan `pdo_mysql` dan `pdo_sqlite`). Cek: `php -v`
-- Composer 2
-- Node.js 22.12 atau lebih baru (CI memakai 24) dan npm
-- MySQL yang sedang berjalan
-- Git
+| Alat | Gunanya | Versi |
+|---|---|---|
+| GitHub Desktop | mengambil kode, commit, dan PR | terbaru |
+| VS Code | membuka dan mengedit berkas | terbaru |
+| PHP | menjalankan aplikasi | 8.4 atau lebih baru |
+| Composer | memasang pustaka PHP | 2 |
+| Node.js dan npm | menyusun tampilan | 22.12 atau lebih baru (CI memakai 24) |
+| MySQL | basis data | 8 atau lebih baru, harus menyala |
+| Git | dipakai terminal dan Composer | terbaru |
 
-Cara mudah: [Laravel Herd](https://herd.laravel.com) untuk PHP, Composer, dan Node; [DBngin](https://dbngin.com) untuk MySQL.
+## Memasang alat (sekali saja)
+
+Ikuti **satu** bagian sesuai laptopmu. Nama tombol di aplikasi bisa sedikit berbeda antar versi.
+
+### Mac
+
+Syarat Laravel Herd: Mac dengan chip Apple (M1 atau lebih baru) dan macOS 14.6 ke atas. Cek di menu  >
+**About This Mac**. Mac Intel atau macOS lama: lihat [Mac Intel](#mac-intel-atau-macos-lama).
+
+1. Pasang [GitHub Desktop](https://desktop.github.com), buka, lalu masuk dengan akun GitHub-mu.
+2. Pasang [VS Code](https://code.visualstudio.com).
+3. Pasang [Laravel Herd](https://herd.laravel.com): unduh, seret ke folder Applications, buka, ikuti sampai selesai
+   (akan meminta kata sandi Mac). Herd memasang PHP, Composer, dan Node. Herd versi gratis **tidak** berisi MySQL.
+4. Pilih PHP 8.4: di Herd buka **Settings > Runtimes > PHP**, pasang 8.4, lalu pilih 8.4 dari ikon Herd di bilah menu.
+5. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
+6. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
+7. Buka **Terminal** (tekan Command + Spasi, ketik `Terminal`, Enter), lalu lanjut ke [Cek versi](#cek-versi).
+
+#### Mac Intel atau macOS lama
+
+Herd tidak mendukungnya. Sebagai ganti langkah 3 dan 4, pasang [Homebrew](https://brew.sh), lalu jalankan:
+
+```bash
+brew install php composer node
+```
+
+DBngin dan TablePlus tetap dipakai. Kalau gagal, kabari Haziq.
+
+### Windows 10 atau lebih baru
+
+1. Pasang [GitHub Desktop](https://desktop.github.com), buka, lalu masuk dengan akun GitHub-mu.
+2. Pasang [VS Code](https://code.visualstudio.com).
+3. Pasang [Git for Windows](https://git-scm.com/download/win): tekan **Next** sampai selesai.
+4. Pasang [Laravel Herd untuk Windows](https://herd.laravel.com/windows) sebagai administrator, buka, ikuti sampai
+   selesai. Herd memasang PHP, Composer, dan Node. Herd versi gratis **tidak** berisi MySQL.
+5. Pilih PHP 8.4: buka pengaturan Herd, tab **PHP**, pasang 8.4, lalu pilih 8.4 dari menu ikon Herd di pojok kanan
+   bawah layar.
+6. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
+7. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
+8. Tutup semua jendela terminal, buka **PowerShell** (tombol Windows, ketik `PowerShell`, Enter), lalu lanjut ke
+   [Cek versi](#cek-versi).
+
+#### Windows: pengganti bila Herd gagal
+
+Pakai [Laragon](https://laragon.org/download/) edisi **Full**. Isinya sudah termasuk PHP, MySQL, Composer, Node, dan
+Git, jadi Herd dan DBngin tidak diperlukan. Untuk tugas kuliah (non-komersial) boleh tanpa lisensi, hanya muncul
+pengingat saat dibuka.
+
+1. Pasang dan buka Laragon, lalu tekan **Start All** (ini menyalakan MySQL).
+2. Buka menu Laragon > **Tools > Path > Add Laragon to Path**, lalu tutup dan buka lagi PowerShell.
+3. Kalau `php -v` menunjukkan versi di bawah 8.4: tambahkan lewat **Menu > Tools > Quick add**, lalu pilih versi itu
+   di menu **PHP > Version**.
+
+### Cek versi
+
+Ketik satu per satu, tekan Enter setelah tiap baris:
+
+```bash
+php -v
+composer -V
+node -v
+git --version
+```
+
+- `php -v` harus 8.4 atau lebih baru.
+- `composer -V` harus 2.
+- `node -v` harus v22.12 atau lebih baru. Kalau lebih lama (di Herd): `herd node:install 24`, lalu `nvm use 24`.
+- `git --version` cukup menampilkan angka versi. Di Mac, bila muncul tawaran memasang *command line developer tools*,
+  tekan **Install**.
+- Muncul "command not found" atau "is not recognized": tutup terminal, buka lagi. Masih muncul? Alat itu belum
+  terpasang.
 
 ## Menjalankan pertama kali
 
-1. Ambil kode (repo privat: undangannya harus sudah diterima):
+Terima dulu undangan repo dari Haziq.
 
-   ```bash
-   git clone https://github.com/ahmdhzq/laku-webapp.git
-   cd laku-webapp
-   ```
+### 1. Ambil kode dengan GitHub Desktop
 
-2. Pasang dependensi dan buat `.env`:
+1. Menu **File > Clone repository**, tab **GitHub.com**.
+2. Pilih **laku-webapp**. Tidak ada di daftar? Undangan belum diterima, atau akun yang masuk salah.
+3. Di **Local path**, tekan **Choose** dan pilih folder yang mudah dicari, misalnya Documents (hindari folder
+   OneDrive atau iCloud).
+4. Tekan **Clone**.
 
-   ```bash
-   composer install
-   npm install
-   cp .env.example .env
-   php artisan key:generate
-   ```
+### 2. Buka terminal di folder proyek
 
-3. Buka `.env`, lalu isi:
-   - `SEED_STAFF_PASSWORD`: kata sandi pilihanmu untuk semua akun staf contoh. **Isi sebelum langkah 5.**
-     Bila kosong, seeder membuat kata sandi acak yang hanya ditampilkan sekali di konsol.
-   - `DB_USERNAME` dan `DB_PASSWORD`: sesuai MySQL di laptopmu (Herd dan DBngin biasanya `root` tanpa kata sandi).
+Cara termudah: di GitHub Desktop pilih menu **Repository > Open in Terminal** (Mac) atau **Open in PowerShell**
+(Windows; nama menu mengikuti terminal yang dipilih di **Options > Integrations**).
 
-4. Buat basis data kosong bernama `laku`, lewat terminal atau aplikasi seperti TablePlus:
+Cara manual: buka Terminal atau PowerShell, ketik `cd ` (dengan spasi), seret folder `laku-webapp` ke jendela itu,
+lalu tekan Enter. Contoh bila folder ada di Documents:
 
-   ```bash
-   mysql -u root -e "CREATE DATABASE laku"   # tambahkan -p bila root memakai kata sandi
-   ```
+```bash
+cd ~/Documents/laku-webapp
+```
 
-5. Buat tabel dan isi data contoh. Perintah ini **menghapus seluruh isi** basis data `laku` lalu mengisinya ulang:
+Untuk memastikan sudah di tempat yang benar, ketik `ls`: harus terlihat berkas bernama `artisan` dan `composer.json`.
+Semua perintah di bawah dijalankan di folder ini.
 
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
+### 3. Pasang pustaka dan buat `.env`
 
-6. Jalankan di dua terminal, biarkan keduanya tetap terbuka:
+Jalankan satu per satu, tunggu tiap perintah selesai:
 
-   ```bash
-   npm run dev          # terminal 1
-   php artisan serve    # terminal 2
-   ```
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-Buka <http://localhost:8000>. Halaman staf ada di `/masuk`.
+PowerShell menolak `npm` dengan pesan *running scripts is disabled*? Ketik `npm.cmd` sebagai ganti `npm`.
 
-Akun contoh berbentuk `{owner|kasir|dapur}.{slug-warung}@example.test`, misalnya `kasir.warung-bu-sari@example.test`.
+### 4. Isi `.env`
+
+`.env` berisi pengaturan rahasia untuk laptopmu. Namanya diawali titik, jadi **tersembunyi** di Mac. Buka dengan salah
+satu cara:
+
+- VS Code: di GitHub Desktop pilih **Repository > Open in Visual Studio Code**, lalu klik `.env` di daftar kiri.
+- Mac, dari terminal: `open -e .env` (TextEdit). Di Finder, tekan Command + Shift + titik untuk menampilkannya.
+- Windows, dari terminal: `notepad .env`. Di File Explorer, nyalakan **View > Show > File name extensions** supaya
+  berkasnya tidak tersimpan sebagai `.env.txt`.
+
+Isi tiga baris ini, lalu simpan:
+
+- `SEED_STAFF_PASSWORD=` kata sandi pilihanmu untuk semua akun staf contoh. Pakai huruf dan angka saja, tanpa spasi.
+  **Harus diisi sebelum mengisi basis data (`db:seed` atau `--seed`, langkah 6).** Kalau kosong, kata sandinya dibuat
+  acak dan hanya ditampilkan sekali.
+- `DB_USERNAME=root`
+- `DB_PASSWORD=` biarkan kosong (bawaan DBngin dan Laragon), kecuali MySQL-mu memakai kata sandi.
+
+Jangan mengirim isi `.env` ke siapa pun, termasuk ke AI.
+
+### 5. Buat basis data `laku`
+
+Pastikan MySQL menyala (DBngin: **Start**; Laragon: **Start All**).
+
+Dengan TablePlus:
+
+1. Buat koneksi baru, pilih **MySQL**.
+2. Isi Host `127.0.0.1`, Port `3306`, User `root`, Password kosong. Tekan **Connect**.
+3. Tekan Command + K (Mac) atau Ctrl + K (Windows) untuk membuka daftar basis data.
+4. Tekan **New**, beri nama `laku`, lalu **OK**.
+
+Alternatif lewat terminal, bila perintah `mysql` dikenali:
+
+```bash
+mysql -u root -e "CREATE DATABASE laku"
+```
+
+### 6. Buat tabel dan data contoh
+
+Perintah ini **menghapus seluruh isi** basis data `laku` lalu mengisinya ulang:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+### 7. Jalankan aplikasi
+
+Buka **dua** jendela terminal, keduanya di folder proyek (langkah 2). Biarkan terbuka selama memakai aplikasi.
+
+Jendela pertama:
+
+```bash
+npm run dev
+```
+
+Jendela kedua:
+
+```bash
+php artisan serve
+```
+
+Buka <http://localhost:8000> di browser. Halaman staf ada di <http://localhost:8000/masuk>. Untuk berhenti, tekan
+Ctrl + C di tiap jendela. Di hari lain cukup nyalakan MySQL lalu ulangi langkah 7.
+
+Akun contoh berbentuk `{owner|kasir|dapur}.{slug-warung}@example.test`, misalnya `kasir.warung-bu-sari@example.test`,
+dengan kata sandi dari `SEED_STAFF_PASSWORD`.
 
 **Jam buka:** warung pada data contoh buka antara 07.00 dan 23.00 (berbeda tiap warung). Di luar jam buka,
 pemesanan nonaktif.
@@ -73,7 +208,7 @@ Pembatalan otomatis pesanan yang tidak dibayar berjalan lewat penjadwal: `php ar
 
 ```bash
 composer test   # Pest, SQLite memori
-composer lint   # Laravel Pint (periksa saja; perbaiki dengan vendor/bin/pint)
+composer lint   # Laravel Pint (periksa saja; perbaiki dengan php vendor/bin/pint)
 ```
 
 Tes konkurensi nomor antrean butuh MySQL dan basis data khusus tes. Tes ini menghapus isi basis data tersebut. Perintah di bawah untuk macOS dan Linux, dan
