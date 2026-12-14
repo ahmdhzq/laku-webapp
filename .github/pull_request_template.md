@@ -14,7 +14,7 @@ Dokumen fitur: docs/features/<nama>.md
 - [ ] Tes wajib dari dokumen fitur sudah ditulis
 - [ ] Kriteria selesai yang beres sudah dicentang di dokumen fitur dan `docs/PROGRESS.md`
 - [ ] Tidak ada kata sandi, token, atau data pribadi di kode atau tangkapan layar
-- [ ] Tampilan dicek pada lebar 390 px (pelanggan) atau 1280 px (staf)
+- [ ] Tampilan dicek pada lebar 390 px dan 1440 px
 
 ## Tangkapan layar
 

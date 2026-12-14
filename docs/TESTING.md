@@ -22,8 +22,11 @@ Jalankan: `composer test`. Basis data tes: SQLite memori.
 
 ## 2. Pengujian manual
 
-Data: hasil `php artisan migrate:fresh --seed`. Perangkat: HP atau browser lebar 390 px untuk pelanggan, desktop untuk kasir.
+Data: hasil `php artisan migrate:fresh --seed`. Perangkat: HP atau browser. Cek tampilan di lebar 390 px dan 1440 px.
 Isi kolom "Hasil aktual" dan "Lulus" setelah menjalankan. Jangan memperlihatkan kata sandi atau token di tangkapan layar.
+
+**Merekam demo:** jam aman **10.00 sampai 20.45 WIB**. Kelima warung data contoh buka pada 10.00–21.00 setiap hari;
+di luar jam itu sebagian atau semua warung tidak menerima pesanan. Jam ini berubah bila data seed mengubah jam buka.
 
 | ID | Skenario | Langkah | Hasil yang diharapkan | Hasil aktual | Lulus |
 |---|---|---|---|---|---|
