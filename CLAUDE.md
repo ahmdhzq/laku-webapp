@@ -12,8 +12,10 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 ## Perintah
 
 ```
-composer install && npm install
-cp .env.example .env && php artisan key:generate
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 php artisan migrate --seed
 npm run dev          # terminal 1
 php artisan serve    # terminal 2
@@ -34,7 +36,7 @@ composer lint        # Laravel Pint
 9. Commit kecil bergaya Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Tidak ada push langsung ke `main`; satu PR per fitur.
 10. Setelah selesai, centang item yang sudah beres di dokumen fitur dan `docs/PROGRESS.md` dalam PR yang sama.
 11. Jangan menambahkan baris Co-Authored-By atau 'Generated with Claude Code' di pesan commit atau PR.
-12. Halaman harus tampil rapi di 390px dan 1440px. Penyesuaian desktop memakai awalan `lg:` atau `xl:`, sehingga tampilan ponsel (di bawah 1024px) tidak ikut berubah.
+12. Halaman harus tampil rapi di 390px dan 1440px. Penyesuaian desktop memakai awalan `lg:` atau `xl:`, sehingga tampilan ponsel (di bawah 1024px) tidak ikut berubah. Lebar uji semua fitur, termasuk staf, adalah 390px dan 1440px; angka 1280 px di `docs/features/kasir.md` dan `dapur.md` adalah ukuran gambar desain, bukan lebar uji.
 
 ## Kalau ragu
 

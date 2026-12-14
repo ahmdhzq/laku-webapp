@@ -30,7 +30,7 @@ Komponen: layout `staff`, `x-ui.badge`, `x-ui.button`.
 - [ ] Papan menampilkan kolom "Dimasak" dan "Siap diambil" dengan kartu pesanan tiruan
 - [ ] Kartu memuat nomor antrean, daftar item, dan waktu tunggu
 - [ ] Tombol "Siap" tampil (belum berfungsi di UTS) dan jelas bertanda data tiruan di kode
-- [ ] Tampilan sama dengan desain 08 pada lebar 1280 px
+- [ ] Tampilan sama dengan desain 08 (gambar desain berukuran 1280 px); rapi di 390px dan 1440px
 
 ## Tes wajib
 - [ ] `Feature/DapurPageTest`: halaman `/dapur` hanya bisa dibuka peran `dapur` dan `owner`

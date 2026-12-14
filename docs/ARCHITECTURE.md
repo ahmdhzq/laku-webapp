@@ -50,7 +50,9 @@ sudah ada sebagai kerangka (isi `abort(501)` dengan komentar `TODO(fase-2)`), pl
 
 Nama rute (`->name()`) wajib persis seperti ini.
 
-### Pelanggan (layout `customer`, lebar maks 430 px)
+### Pelanggan (layout `customer`)
+
+430 px adalah batas kolom di bawah 1024 px. Mulai 1024 px dipakai navbar atas dan lebar maksimum max-w-6xl.
 
 
 | Layar desain                   | Rute                                      | Nama            | Controller@method               | Fase |
@@ -72,7 +74,7 @@ Layar 04, 04b, 05, 06, dan 09 adalah SATU halaman `order.show` dengan partial pe
 `menunggu_konfirmasi` → 04 (kalau `confirm_overdue` → 04b), `dimasak` → 05, `siap_diambil` → 06,
 `dibatalkan` → 09, `selesai` → 06 versi selesai.
 
-### Staf (layout `staff`, desktop 1280)
+### Staf (layout `staff`, desktop; diuji di 1440 px)
 
 
 | Layar             | Rute                                        | Nama                             | Peran               | Fase                             |
@@ -431,3 +433,4 @@ Keputusan yang dibuat saat membangun boilerplate dan belum diatur di bagian lain
 
 - 2026-12-14: versi awal. Kerangka fitur dan dokumen proyek ditambahkan.
 - 2026-12-14: tambah bagian 15 Catatan implementasi; rujukan PNG desain diganti nomor dan nama layar.
+- 2026-12-15: lebar layout pelanggan disesuaikan dengan tampilan desktop; lebar uji disamakan menjadi 390 px dan 1440 px.
