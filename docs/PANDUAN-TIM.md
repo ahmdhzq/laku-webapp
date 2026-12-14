@@ -415,11 +415,10 @@ masuk `main`. Aplikasi harus berjalan (README, langkah 7).
 
 - **MT-07 dan MT-08:** buat beberapa pesanan dari halaman warung, lalu proses dengan akun kasir warung itu. Untuk
   MT-08 masuk juga dengan akun kasir warung lain dan pastikan pesanan tadi tidak terlihat.
-- **MT-15 (estimasi 3 pesanan):** mulai dengan antrean kosong di Warung Bu Sari (rata-rata 6 menit per pesanan).
-  Buat tiga pesanan dengan jumlah item berbeda (misalnya 1, 3, dan 5 porsi), buka tiket masing-masing di tab terpisah,
-  lalu konfirmasi berurutan dengan akun kasirnya. Perkiraan yang benar: **±6, ±12, ±18 menit**. Tandai pesanan pertama
-  "Siap": tanpa muat ulang, dua tiket lainnya menjadi **±6 dan ±12 menit**. Perkiraan dihitung dari jumlah pesanan di
-  depan, bukan jumlah porsi.
+- **MT-15 (estimasi 3 pesanan):** ikuti **Rincian MT-15** di [TESTING.md](TESTING.md#rincian-mt-15). Ringkasnya:
+  dengan antrean Warung Bu Sari kosong, tiga pesanan uji dikonfirmasi saat 0, 2, dan 4 pesanan sedang dimasak (diselingi
+  dua pesanan pengisi). Perkiraan yang benar: **±6, ±18, ±30 menit**. Perkiraan dihitung dari jumlah pesanan di depan,
+  bukan jumlah porsi.
 - **MT-11 (kedaluwarsa):** buat satu pesanan dan biarkan belum dikonfirmasi. Tidak perlu mengubah pengaturan apa pun.
   Jalankan `php artisan tinker`, tempel baris pertama, ketik `exit`, lalu jalankan perintah kedua:
 
