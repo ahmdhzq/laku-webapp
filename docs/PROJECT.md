@@ -57,7 +57,7 @@ tiket saya (riwayat), pengujian end-to-end dengan Playwright.
 
 ## 7. Teknologi
 
-Laravel 13, MySQL, Blade + Tailwind + Alpine, Laravel Reverb (Tugas 2), Pest, Playwright (Tugas 2), GitHub Actions.
+Laravel 13, MySQL, Blade + Tailwind + Alpine, Laravel Reverb (Tugas 2), Pest, Playwright (Tugas 2), GitHub Actions. Basis data aplikasi adalah MySQL; tes otomatis Pest memakai SQLite di memori hanya sebagai konfigurasi tes.
 Detail ada di `docs/ARCHITECTURE.md`.
 
 ## 8. Glosarium
