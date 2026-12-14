@@ -9,7 +9,7 @@ Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Bekukan kode **
 
 - [ ] Repo GitHub, branch `main` dilindungi (wajib PR dan CI hijau)
 - [x] Skeleton Laravel + MySQL + Pest + Tailwind + Alpine
-- [ ] CI GitHub Actions hijau (lint, tes, build)
+- [x] CI GitHub Actions hijau (lint, tes, build)
 - [x] Semua migrasi (skema bagian 4 arsitektur)
 - [x] Enum, model, relasi, factories
 - [x] Seeder (5 warung, menu, jam buka, akun staf dari `.env`)
