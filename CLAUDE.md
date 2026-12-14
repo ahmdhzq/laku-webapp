@@ -34,6 +34,7 @@ composer lint        # Laravel Pint
 9. Commit kecil bergaya Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Tidak ada push langsung ke `main`; satu PR per fitur.
 10. Setelah selesai, centang item yang sudah beres di dokumen fitur dan `docs/PROGRESS.md` dalam PR yang sama.
 11. Jangan menambahkan baris Co-Authored-By atau 'Generated with Claude Code' di pesan commit atau PR.
+12. Halaman harus tampil rapi di 390px dan 1440px. Penyesuaian desktop memakai awalan `lg:` atau `xl:`, sehingga tampilan ponsel (di bawah 1024px) tidak ikut berubah.
 
 ## Kalau ragu
 

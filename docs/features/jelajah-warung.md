@@ -40,6 +40,7 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 - [ ] Menu habis tampil redup dengan label "Habis" dan tombol tambah nonaktif
 - [ ] Tampilan sama dengan gambar desain pada lebar 390 px, tanpa teks terpotong
 - [ ] Tidak ada query di file Blade
+- [ ] Tampil rapi di 390px dan 1440px
 
 ## Tes wajib
 - [ ] `Feature/HomePageTest`: Beranda menampilkan warung aktif dan menyembunyikan warung tidak aktif

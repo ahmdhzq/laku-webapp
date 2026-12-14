@@ -37,6 +37,7 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 - [ ] Pesanan tersimpan berstatus `menunggu_konfirmasi` dengan kode bayar unik, pelanggan diarahkan ke tiket
 - [ ] Menu habis, warung tutup, atau menu milik warung lain ditolak dengan pesan yang jelas
 - [ ] Harga dari klien tidak dipercaya (total dihitung server)
+- [ ] Tampil rapi di 390px dan 1440px
 
 ## Tes wajib
 - [ ] `Feature/PlaceOrderValidationTest`: menu habis, warung tutup, menu warung lain, harga dimanipulasi
