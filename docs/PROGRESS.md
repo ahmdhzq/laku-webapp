@@ -3,7 +3,7 @@
 Cara memakai: ubah `- [ ]` menjadi `- [x]` pada item yang sudah selesai, di dalam PR yang menyelesaikannya.
 GitHub menampilkan daftar ini sebagai kotak centang. Detail tiap fitur ada di `docs/features/`.
 
-Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Bekukan kode **17 Desember malam**.
+Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Jadwal pengerjaan diatur bersama tim.
 
 ## A. Fondasi (Haziq)
 

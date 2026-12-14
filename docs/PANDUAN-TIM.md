@@ -3,7 +3,7 @@
 LAKU adalah web antrean dan pemesanan untuk warung UMKM: pelanggan memesan dari HP, membayar tunai di kasir, lalu
 mendapat tiket antrean. Penjelasan lengkap: [PROJECT.md](PROJECT.md).
 
-**Tenggat UTS 20 Desember 2026. Kode dibekukan 17 Desember malam.**
+**Tenggat UTS 20 Desember 2026.** Jadwal pengerjaan diatur bersama tim.
 
 ## 1. Pembagian tugas
 
