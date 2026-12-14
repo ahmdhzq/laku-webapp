@@ -8,7 +8,7 @@ Baca dulu: [`CLAUDE.md`](CLAUDE.md), [`docs/PROJECT.md`](docs/PROJECT.md),
 
 ## Prasyarat
 
-- PHP 8.4 atau lebih baru (dengan `pdo_mysql` dan `pdo_sqlite`)
+- PHP 8.4 atau lebih baru karena Pest 5 (dengan `pdo_mysql` dan `pdo_sqlite`)
 - Composer 2
 - Node.js 22.12 atau lebih baru (CI memakai 24) dan npm
 - MySQL, dengan basis data kosong bernama `laku`
@@ -29,7 +29,13 @@ php artisan serve    # terminal 2
 Buka <http://localhost:8000>. Halaman staf ada di `/masuk`.
 
 Akun contoh berbentuk `{owner|kasir|dapur}.{slug-warung}@example.test`, misalnya `kasir.warung-bu-sari@example.test`.
-Isi `SEED_STAFF_PASSWORD` di `.env` sebelum seeding. Bila kosong, kata sandi acak dicetak sekali di konsol.
+
+**Kata sandi akun staf:** `SEED_STAFF_PASSWORD` harus diisi di `.env` sebelum `php artisan migrate:fresh --seed`
+(perintah itu menghapus seluruh isi basis data lalu mengisinya ulang). Bila kosong, seeder membuat kata sandi acak
+yang hanya ditampilkan sekali di konsol.
+
+**Jam buka:** warung pada data contoh buka antara 07.00 dan 23.00 (berbeda tiap warung). Di luar jam buka,
+pemesanan nonaktif.
 
 Pembatalan otomatis pesanan yang tidak dibayar berjalan lewat penjadwal: `php artisan schedule:work`.
 
