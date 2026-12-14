@@ -1,9 +1,33 @@
 @import 'tailwindcss';
 
+/* Font dibundel lewat Vite, tanpa CDN, supaya demo bisa offline. */
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Token desain: docs/ARCHITECTURE.md bagian 9. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #2e7d5b;
+    --color-primary-soft: #e4f1ea;
+    --color-ink: #1f2b26;
+    --color-muted: #6b7770;
+    --color-canvas: #f4f6f5;
+    --color-line: #dde3e0;
+    --color-warm-bg: #fff0c2;
+    --color-warm-ink: #7a4f00;
+    --color-danger: #c8483d;
+    --color-disabled: #9aa39e;
+
+    --radius-photo: 12px;
+}
+
+[x-cloak] {
+    display: none !important;
 }
