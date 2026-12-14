@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\Role;
+use App\Models\Umkm;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -25,11 +27,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'name' => 'Staf Contoh '.fake()->unique()->numberBetween(1, 99999),
+            'email' => 'staf'.fake()->unique()->numberBetween(1, 999999).'@example.test',
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => static::$password ??= Hash::make(Str::random(32)),
             'remember_token' => Str::random(10),
+            'role' => Role::Kasir,
+            'umkm_id' => null,
         ];
     }
 
@@ -41,5 +45,30 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(['role' => Role::Admin, 'umkm_id' => null]);
+    }
+
+    public function owner(?Umkm $umkm = null): static
+    {
+        return $this->staff(Role::Owner, $umkm);
+    }
+
+    public function kasir(?Umkm $umkm = null): static
+    {
+        return $this->staff(Role::Kasir, $umkm);
+    }
+
+    public function dapur(?Umkm $umkm = null): static
+    {
+        return $this->staff(Role::Dapur, $umkm);
+    }
+
+    private function staff(Role $role, ?Umkm $umkm): static
+    {
+        return $this->state(fn () => ['role' => $role, 'umkm_id' => $umkm?->id ?? Umkm::factory()]);
     }
 }
