@@ -30,6 +30,7 @@ composer lint        # Laravel Pint
 8. Setiap perubahan lulus `composer lint` dan `composer test` sebelum commit.
 9. Commit kecil bergaya Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Tidak ada push langsung ke `main`; satu PR per fitur.
 10. Setelah selesai, centang item yang sudah beres di dokumen fitur dan `docs/PROGRESS.md` dalam PR yang sama.
+11. Jangan menambahkan baris Co-Authored-By atau 'Generated with Claude Code' di pesan commit atau PR.
 
 ## Kalau ragu
 
