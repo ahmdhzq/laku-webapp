@@ -8,7 +8,9 @@ Meliputi landing, Beranda, dan halaman menu warung.
 Logika: Haziq. Tampilan: Jendriadi (branch `feature/jelajah-warung`).
 
 ## Layar desain
-`01-landing.png`, `02-beranda.png`, `03-menu-warung.png` di `docs/design/`.
+01 Landing, 02 Beranda, 03 Menu warung.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute
 | Rute                 | Nama        | Controller                     |
@@ -36,7 +38,7 @@ Logika: Haziq. Tampilan: Jendriadi (branch `feature/jelajah-warung`).
 - [ ] Bar pesanan aktif muncul di Beranda bila ada pesanan aktif milik tamu itu
 - [ ] Halaman warung menampilkan cover, nama, kartu info (antrean dan estimasi), "Terlaris", dan menu berbentuk baris per kategori
 - [ ] Menu habis tampil redup dengan label "Habis" dan tombol tambah nonaktif
-- [ ] Tampilan sama dengan PNG desain pada lebar 390 px, tanpa teks terpotong
+- [ ] Tampilan sama dengan gambar desain pada lebar 390 px, tanpa teks terpotong
 - [ ] Tidak ada query di file Blade
 
 ## Tes wajib

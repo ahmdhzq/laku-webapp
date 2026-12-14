@@ -8,7 +8,9 @@ siap diambil, atau dibatalkan. Halaman "Tiket saya" mendaftar pesanan aktif dan 
 Logika: Haziq. Tampilan: Bintang (branch `feature/tiket-pelanggan`).
 
 ## Layar desain
-`04-menunggu-konfirmasi.png`, `05-tiket.png`, `06-siap-diambil.png`, layar batal (09), `05b` dan `05c` (tiket saya) di `docs/design/`.
+04 Menunggu konfirmasi, 04b Belum dikonfirmasi, 05 Tiket, 06 Siap diambil, 09 Dibatalkan, 05b dan 05c Tiket saya.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute
 | Rute | Nama | Controller |
@@ -41,7 +43,7 @@ Logika: Haziq. Tampilan: Bintang (branch `feature/tiket-pelanggan`).
 - [ ] Halaman berubah otomatis saat status berubah, tanpa muat ulang
 - [ ] Tiket saya: tab Aktif dan Riwayat, kosong ditangani dengan `x-ui.empty-state`
 - [ ] Tidak ada ruang kosong lebih dari 80 px pada layar 04, 05, 06
-- [ ] Tampilan sama dengan PNG desain pada lebar 390 px
+- [ ] Tampilan sama dengan gambar desain pada lebar 390 px
 
 ## Tes wajib
 - [ ] `Feature/OrderStatusPayloadTest`: bentuk JSON `order.status` sesuai kontrak

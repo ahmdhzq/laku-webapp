@@ -7,7 +7,9 @@ Pelanggan menambah menu ke keranjang, melihat ringkasan pesanan, lalu mengirim p
 Logika dan JavaScript: Haziq. Gaya bottom sheet dan bar pesan: Jendriadi (di branch `feature/pesan-dan-keranjang`).
 
 ## Layar desain
-`03c-ringkasan.png` (bottom sheet) dan bar pesan hitam/hijau di `03-menu-warung.png`.
+03c Ringkasan pesanan (bottom sheet) dan bar pesan hitam/hijau di layar 03 Menu warung.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute
 | Rute | Nama | Controller |

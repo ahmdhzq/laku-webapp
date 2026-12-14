@@ -5,7 +5,8 @@ kriteria selesai (checklist), tes wajib, dan di luar cakupan.
 
 ## Aturan kerja
 
-1. Baca `CLAUDE.md`, `docs/ARCHITECTURE.md`, dokumen fitur milikmu, dan PNG desain yang disebut di dalamnya.
+1. Baca `CLAUDE.md`, `docs/ARCHITECTURE.md`, dan dokumen fitur milikmu.
+   Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 2. Hanya ubah file di bagian **File milik fitur ini**. Butuh perubahan lain (migrasi, model, Action, Service, fitur lain)?
    Berhenti, tulis permintaannya di PR atau pesan ke Haziq.
 3. Satu branch dan satu PR per fitur. Nama branch ada di tabel di bawah.
@@ -16,7 +17,7 @@ kriteria selesai (checklist), tes wajib, dan di luar cakupan.
 ## Peran di tiap fitur
 
 - **Logika**: controller, query, pemanggilan Action, JavaScript.
-- **Tampilan**: markup Blade dan kelas Tailwind agar sama dengan PNG desain. Tidak menulis query atau logika bisnis.
+- **Tampilan**: markup Blade dan kelas Tailwind agar sama dengan gambar desain. Tidak menulis query atau logika bisnis.
 
 ## Status fitur
 

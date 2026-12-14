@@ -8,7 +8,9 @@ Untuk UTS: **tampilan statis dengan data tiruan**. Versi nyata dan realtime dike
 Bintang (branch `feature/dapur-statis`). Fase 2: logika oleh Haziq dengan Reverb.
 
 ## Layar desain
-`dapur-08-papan.png` di `docs/design/`.
+08 Papan dapur.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute
 | Rute | Nama | Controller |
@@ -22,6 +24,7 @@ Komponen: layout `staff`, `x-ui.badge`, `x-ui.button`.
 
 ## File milik fitur ini
 - `resources/views/staff/dapur/*`
+- `tests/Feature/DapurPageTest.php`
 
 ## Kriteria selesai
 - [ ] Papan menampilkan kolom "Dimasak" dan "Siap diambil" dengan kartu pesanan tiruan

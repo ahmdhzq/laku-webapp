@@ -7,7 +7,9 @@ Staf (kasir, dapur, pemilik, admin) masuk dengan email dan kata sandi. Setiap ak
 Haziq (boilerplate, branch `main`).
 
 ## Layar desain
-`kasir-06-login.png` di `docs/design/`.
+06 Login.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute
 | Rute | Nama |

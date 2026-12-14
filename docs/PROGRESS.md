@@ -17,7 +17,7 @@ Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Bekukan kode **
 - [x] Services (nomor antrean, kode bayar, estimasi, payload status)
 - [x] Semua rute terdaftar dengan nama persis, kerangka Fase 2/3 berisi `abort(501)`
 - [x] Layout, token Tailwind, komponen Blade dasar
-- [ ] `CLAUDE.md` dan `docs/` masuk repo, dokumen desain di `docs/design/`
+- [x] `CLAUDE.md` dan `docs/` masuk repo
 - [x] Tes inti lulus (estimasi, transisi status, kode bayar, alur pesanan)
 
 ## B. Fitur Fase 1 (UTS)

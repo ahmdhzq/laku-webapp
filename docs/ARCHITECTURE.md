@@ -65,7 +65,7 @@ Nama rute (`->name()`) wajib persis seperti ini.
 | 04, 04b, 05, 06, 09            | `GET /pesanan/{order:ulid}`               | `order.show`    | `OrderController@show`          | 1    |
 | Polling status                 | `GET /pesanan/{order:ulid}/status`        | `order.status`  | `OrderController@status` (JSON) | 1    |
 | Batalkan (hanya saat menunggu) | `POST /pesanan/{order:ulid}/batal`        | `order.cancel`  | `OrderController@cancel`        | 1    |
-| 05b / 05c / 10 Tiket saya      | `GET /tiket?tab=aktif|riwayat`            | `tickets.index` | `TicketController@index`        | 1    |
+| 05b / 05c / 10 Tiket saya      | `GET /tiket?tab=aktif\|riwayat`            | `tickets.index` | `TicketController@index`        | 1    |
 
 
 Layar 04, 04b, 05, 06, dan 09 adalah SATU halaman `order.show` dengan partial per status:
@@ -251,7 +251,7 @@ app/
 config/laku.php
 database/{migrations,factories,seeders}
 database/seeders/images/        gambar contoh menu dan warung (disalin ke disk public saat seed)
-docs/{PROJECT.md,ARCHITECTURE.md,PROGRESS.md,TESTING.md,features/,uts/,design/}
+docs/{PROJECT.md,ARCHITECTURE.md,PROGRESS.md,TESTING.md,PANDUAN-TIM.md,seed-format.md,features/,uts/}
 CLAUDE.md
 .github/pull_request_template.md
 resources/
@@ -270,6 +270,8 @@ tests/{Unit,Feature,Architecture}
 e2e/                            (Fase 2: Playwright, satu smoke test)
 .github/workflows/ci.yml
 ```
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 `config/laku.php`: `default_avg_minutes` (5), `poll_interval_seconds` (5), `pending_expiry_minutes` (30),
 `payment_code_digits` (4), `default_origin` (lat, lng pusat Nganjuk), `guest_cookie` (`laku_guest`), `guest_cookie_days` (30).
@@ -295,7 +297,7 @@ e2e/                            (Fase 2: Playwright, satu smoke test)
 
 Ukuran teks: nama 15 px bold, meta 12 px `muted`, teks minimum 12 px, harga bold. Radius foto 12 px.
 Top bar 56 px putih, garis bawah `line`. Pemisah baris: garis putus-putus 1 px `line`.
-Warna `primary` hanya untuk aksi dan status aktif. Tidak ada gradien. Rincian lengkap ada di `docs/design/tokens.md`.
+Warna `primary` hanya untuk aksi dan status aktif. Tidak ada gradien.
 
 **Aturan Blade**: komponen anonim di `components/`, tanpa query di view, tanpa logika status (gunakan `$order->status->label()` dan accessor).
 Setiap layar desain punya satu view atau partial dengan nama sesuai peta di bagian 3.
@@ -381,10 +383,52 @@ seluruh `owner.*`, `admin.*`, `search`, `scan`, kanal broadcast, Playwright.
 | `docs/PROGRESS.md`     | Checklist kemajuan seluruh proyek                                |
 | `docs/TESTING.md`      | Daftar tes otomatis, pengujian manual, hasil yang belum berhasil |
 | `docs/features/*.md`   | Kontrak, file milik, dan checklist per fitur                     |
-| `docs/uts/*`           | Checklist pengumpulan UTS dan format data seed                   |
-| `docs/design/*`        | PNG desain, token, deskripsi layar (dari serah-terima desain)    |
+| `docs/uts/*`           | Checklist pengumpulan UTS                                        |
+| `docs/seed-format.md`  | Format data seed `umkms.json`                                    |
+| `docs/PANDUAN-TIM.md`  | Panduan kerja anggota tim: persiapan, git, dan prompt AI         |
 
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
+
+
+## 15. Catatan implementasi
+
+Keputusan yang dibuat saat membangun boilerplate dan belum diatur di bagian lain. Bila bertentangan dengan bagian
+1 sampai 14, bagian 1 sampai 14 yang berlaku.
+
+**Lingkungan dan dependensi**
+
+- PHP minimal 8.4 karena Pest 5.
+- `composer lint` hanya memeriksa (`pint --test`). Perbaikan format: `vendor/bin/pint`.
+- `AGENTS.md` bawaan skeleton tidak disalin dan Laravel Boost tidak dipasang. Paket bawaan skeleton Laravel dipertahankan.
+
+**Domain**
+
+- Nomor antrean memakai `upsert` (membuat atau menaikkan penghitung secara atomik) lalu membacanya dengan
+  `lockForUpdate`. Pola "select lalu insert" bisa deadlock di MySQL.
+- Ambang `confirm_overdue` (layar 04b) adalah separuh `pending_expiry_minutes`, yaitu 15 menit pada nilai bawaan 30.
+- `PlaceOrder` men-dispatch `OrderPlaced` dan `OrderStatusChanged`.
+- `OrderStatusChanged` belum `ShouldBroadcast` (dikerjakan di Fase 2).
+- Pesanan yang belum bernomor menghitung semua pesanan dimasak sebagai antrean di depannya. Setelah siap, selesai,
+  atau dibatalkan, `ahead_count` dan `estimate_minutes` bernilai 0.
+- Jam buka inklusif, jam tutup eksklusif. Jam yang melewati tengah malam belum didukung.
+- Batas pesanan: 30 baris, jumlah 50 per menu, catatan 200 karakter. Riwayat tiket menampilkan 50 pesanan terakhir.
+- Rate limit `order.store` dan `login.store` dihitung per alamat IP.
+
+**Tambahan di luar struktur bagian 8**
+
+- `app/View/Composers` (pesanan aktif tamu), `app/Actions/Orders/Concerns` (perubahan status bersama), `lang/id`.
+- Komponen `x-ui.photo` (gambar cadangan), `resources/js/order-live.js`, halaman galat 501.
+- Kunci config `laku.seed_staff_password`.
+
+**Frontend dan kerangka**
+
+- Saat status berganti, `order.show` mengambil ulang halamannya dan mengganti isi `x-order.live` tanpa muat ulang penuh.
+- `subscribeUmkmOrders` masih placeholder: hanya memanggil callback berkala karena belum ada endpoint daftar pesanan.
+- `KasirController` kerangka sudah memanggil `authorize('manage', $order)`.
+- Seeder tidak membuat akun `admin`.
+- `QueueConcurrencyTest` hanya berjalan di MySQL dengan basis data berakhiran `_test`.
 
 ## Riwayat perubahan
 
 - 2026-12-14: versi awal. Kerangka fitur dan dokumen proyek ditambahkan.
+- 2026-12-14: tambah bagian 15 Catatan implementasi; rujukan PNG desain diganti nomor dan nama layar.

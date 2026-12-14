@@ -8,7 +8,9 @@ menandai pesanan siap, menyelesaikan, atau membatalkan. Kasir hanya melihat pesa
 Irsyad (branch `feature/kasir`). Logika dan tampilan.
 
 ## Layar desain
-`kasir-07-dashboard.png` di `docs/design/`.
+07 Kasir.
+
+Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka tautannya, jadi tempelkan tangkapan layarnya ke AI bila perlu mencocokkan tampilan. Warna, font, dan ukuran ada di docs/ARCHITECTURE.md bagian 9.
 
 ## Rute (peran `kasir` atau `owner`)
 | Rute | Nama | Method controller |
