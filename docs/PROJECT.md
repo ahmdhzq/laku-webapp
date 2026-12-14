@@ -71,3 +71,32 @@ Detail ada di `docs/ARCHITECTURE.md`.
 | Tiket | Halaman pelanggan yang menampilkan nomor antrean, status, dan estimasi |
 | Antrean | Jumlah pesanan berstatus dimasak di sebuah warung |
 | Tamu | Pelanggan tanpa akun, dikenali lewat cookie |
+
+## 9. Acuan proposal
+
+Disalin apa adanya dari proposal Tugas 1, Bagian E dan H.
+
+### E. Fitur atau luaran minimum (MVP)
+
+| Prioritas | Fungsi / Luaran produk | Indikator selesai / bukti uji |
+|---|---|---|
+| 1 | Pemesanan menu mandiri via aplikasi web (akses lewat scan QR code/link, tanpa install app), konfirmasi & pembayaran tunai di kasir | Pelanggan berhasil buka web, pilih menu, dan menerima tiket elektronik setelah kasir konfirmasi |
+| 2 | Perhitungan & tampilan estimasi waktu tunggu real-time di halaman web pelanggan | Sistem menampilkan posisi antrean dan estimasi menit berdasarkan beban dapur saat ini |
+| 3 | Notifikasi/update status pesanan real-time di halaman web (menunggu konfirmasi → dimasak → siap diambil) | Status di halaman web pelanggan berubah otomatis tanpa refresh manual |
+| 4 | Dashboard Portal Layar Dapur (web) untuk kelola antrean | Staf dapur/admin dapat menerima pesanan masuk dan update status dari satu layar |
+
+### H. Rencana pengujian sederhana
+
+1. Uji pemesanan: pelanggan membuka web melalui QR code/link, memilih menu, lalu kasir mengonfirmasi pembayaran tunai.
+   - Hasil yang diharapkan: sistem menerbitkan tiket elektronik dan memasukkan pesanan ke antrean.
+   - Cara pembuktian: tangkapan layar tiket dan data pesanan.
+2. Uji estimasi antrean: beberapa pesanan (3 pesanan) dimasukkan dengan beban dapur berbeda secara bersamaan.
+   - Hasil yang diharapkan: posisi antrean dan estimasi waktu tunggu tampil sesuai urutan serta beban dapur.
+   - Cara pembuktian: perbandingan urutan pesanan dan tampilan estimasi pada web.
+3. Uji pembaruan status: staf dapur mengubah status pesanan dari menunggu konfirmasi, dimasak, hingga siap diambil.
+   - Hasil yang diharapkan: halaman pelanggan diperbarui otomatis tanpa refresh manual.
+   - Cara pembuktian : rekaman pengujian atau tangkapan layar perubahan status.
+
+### Definisi beban dapur
+
+beban dapur = jumlah pesanan berstatus dimasak di depan pesanan itu. Estimasi = (jumlah itu + 1) x rata-rata menit per pesanan warung. Perhitungan per porsi dicatat sebagai penyempurnaan Tugas 2.
