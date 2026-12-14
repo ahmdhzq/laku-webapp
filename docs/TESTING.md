@@ -40,7 +40,7 @@ di luar jam itu sebagian atau semua warung tidak menerima pesanan. Jam ini berub
 | MT-08 | Isolasi warung | Login kasir warung A | Pesanan warung B tidak terlihat dan tidak bisa diubah | | - [ ] |
 | MT-09 | Siap diambil | Kasir menekan "Siap" | Tiket pelanggan berubah ke "Siap diambil" | | - [ ] |
 | MT-10 | Batal oleh pelanggan | Batalkan saat menunggu konfirmasi | Status "Dibatalkan" | | - [ ] |
-| MT-11 | Kedaluwarsa | Set `pending_expiry_minutes` jadi 1, tunggu, jalankan `php artisan schedule:run` | Pesanan dibatalkan sistem | | - [ ] |
+| MT-11 | Kedaluwarsa | Buat pesanan dan biarkan belum dikonfirmasi. Di `php artisan tinker` jalankan `App\Models\Order::latest('id')->first()->update(['placed_at' => now()->subMinutes(31)]);`, ketik `exit`, lalu jalankan `php artisan orders:expire-pending` | Pesanan dibatalkan sistem | | - [ ] |
 | MT-12 | Warung tutup | Ubah jam buka warung jadi lewat, buka halaman warung | Tombol pesan nonaktif atau ditolak | | - [ ] |
 | MT-13 | Harga dimanipulasi | Ubah harga di DevTools sebelum kirim | Total di server tetap harga database | | - [ ] |
 | MT-14 | Layar kecil | Buka semua layar pelanggan di lebar 390 px | Tidak ada teks atau tombol terpotong | | - [ ] |
