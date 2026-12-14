@@ -40,7 +40,7 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 - [ ] Tombol "Selesai" untuk pesanan siap diambil
 - [ ] "Batalkan" meminta alasan (wajib untuk pesanan yang sudah dimasak)
 - [ ] Kasir warung A tidak bisa melihat atau mengubah pesanan warung B (403)
-- [ ] Tampilan sama dengan desain 07 pada lebar desktop 1280 px
+- [ ] Tampilan sama dengan desain 07 (gambar desain berukuran 1280 px); rapi di 390px dan 1440px
 
 ## Tes wajib
 - [ ] `Feature/KasirFlowTest`: konfirmasi memberi nomor antrean, mengubah status, dan mencatat `confirmed_by`
