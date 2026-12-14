@@ -36,3 +36,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Berkas basis data yang salah tempat, mis. bernama sama dengan DB_DATABASE
+/laku
+database/laku

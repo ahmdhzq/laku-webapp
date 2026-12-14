@@ -8,19 +8,46 @@ Baca dulu: [`CLAUDE.md`](CLAUDE.md), [`docs/PROJECT.md`](docs/PROJECT.md),
 
 Anggota tim: mulai dari [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md).
 
-## Yang dibutuhkan
+## Syarat
 
-| Alat | Gunanya | Versi |
+| Syarat | Cek | Hasil yang diharapkan |
 |---|---|---|
-| GitHub Desktop | mengambil kode, commit, dan PR | terbaru |
-| VS Code | membuka dan mengedit berkas | terbaru |
-| PHP | menjalankan aplikasi | 8.4 atau lebih baru |
-| Composer | memasang pustaka PHP | 2 |
-| Node.js dan npm | menyusun tampilan | 22.12 atau lebih baru (CI memakai 24) |
-| MySQL | basis data | 8 atau lebih baru, harus menyala |
-| Git | dipakai terminal dan Composer | terbaru |
+| PHP | `php -v` | `PHP 8.4` atau lebih baru |
+| Ekstensi PHP | `php -m` | daftar memuat ekstensi di bawah tabel |
+| Composer | `composer -V` | `Composer version 2` ke atas |
+| Node.js | `node -v` | `v22.12` atau lebih baru (CI memakai 24) |
+| npm | `npm -v` | angka versi (ikut terpasang bersama Node) |
+| Git | `git --version` | angka versi |
+| MySQL atau MariaDB | `mysql --version` | MySQL 8 ke atas, atau MariaDB 10.11 ke atas |
 
-## Memasang alat (sekali saja)
+Ketik tiap perintah satu per satu di Terminal (Mac) atau PowerShell (Windows).
+
+**Basis data MySQL wajib untuk semua anggota** dan harus menyala saat aplikasi dijalankan. `mysql --version` sering
+tidak dikenali (misalnya bila memakai DBngin). Itu tidak apa-apa: cek versinya setelah [langkah 5](#5-buat-basis-data-laku)
+dengan perintah ini, yang hasilnya angka 8 atau lebih besar (MariaDB: 10.11 atau lebih besar, diikuti kata
+`MariaDB`):
+
+```bash
+php artisan tinker --execute="echo DB::scalar('select version()');"
+```
+
+**Ekstensi PHP** yang dibutuhkan proyek ini (Laravel 13 dan pustaka pendukungnya): `ctype`, `dom`, `fileinfo`,
+`filter`, `hash`, `iconv`, `json`, `libxml`, `mbstring`, `openssl`, `pcre`, `phar`, `session`, `SimpleXML`,
+`tokenizer`, `xml`, `xmlwriter`, ditambah `pdo_mysql` (aplikasi) dan `pdo_sqlite` (hanya dipakai tes otomatis
+`composer test`). `zip` disarankan untuk Composer. Sebagian besar sudah aktif di PHP. Setelah mengambil kode,
+`composer check-platform-reqs` menunjukkan bila ada yang kurang.
+
+Selain itu pasang [GitHub Desktop](https://desktop.github.com) untuk mengambil kode dan membuat PR, serta
+[VS Code](https://code.visualstudio.com) untuk mengedit berkas.
+
+## Sudah punya setup sendiri? Boleh pakai apa saja
+
+Pakai alat apa saja asalkan semua syarat di atas terpenuhi, misalnya Laravel Herd, Laragon, XAMPP atau MAMP (bila
+PHP-nya 8.4 atau lebih baru), Homebrew, atau Docker (proyek ini tidak menyertakan Sail; jangan menambahkannya). Yang
+penting `php -v` di terminal menunjuk ke PHP 8.4, bukan PHP lama yang juga terpasang, dan MySQL atau MariaDB menyala.
+Kalau semua perintah cek sudah sesuai, langsung ke [Menjalankan pertama kali](#menjalankan-pertama-kali).
+
+## Belum punya apa-apa? Cara paling mudah
 
 Ikuti **satu** bagian sesuai laptopmu. Nama tombol di aplikasi bisa sedikit berbeda antar versi.
 
@@ -36,7 +63,7 @@ Syarat Laravel Herd: Mac dengan chip Apple (M1 atau lebih baru) dan macOS 14.6 k
 4. Pilih PHP 8.4: di Herd buka **Settings > Runtimes > PHP**, pasang 8.4, lalu pilih 8.4 dari ikon Herd di bilah menu.
 5. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
 6. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
-7. Buka **Terminal** (tekan Command + Spasi, ketik `Terminal`, Enter), lalu lanjut ke [Cek versi](#cek-versi).
+7. Buka **Terminal** (tekan Command + Spasi, ketik `Terminal`, Enter), lalu cek semua [syarat](#syarat).
 
 #### Mac Intel atau macOS lama
 
@@ -59,8 +86,8 @@ DBngin dan TablePlus tetap dipakai. Kalau gagal, kabari Haziq.
    bawah layar.
 6. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
 7. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
-8. Tutup semua jendela terminal, buka **PowerShell** (tombol Windows, ketik `PowerShell`, Enter), lalu lanjut ke
-   [Cek versi](#cek-versi).
+8. Tutup semua jendela terminal, buka **PowerShell** (tombol Windows, ketik `PowerShell`, Enter), lalu cek semua
+   [syarat](#syarat).
 
 #### Windows: pengganti bila Herd gagal
 
@@ -73,22 +100,10 @@ pengingat saat dibuka.
 3. Kalau `php -v` menunjukkan versi di bawah 8.4: tambahkan lewat **Menu > Tools > Quick add**, lalu pilih versi itu
    di menu **PHP > Version**.
 
-### Cek versi
+Hasil cek belum sesuai?
 
-Ketik satu per satu, tekan Enter setelah tiap baris:
-
-```bash
-php -v
-composer -V
-node -v
-git --version
-```
-
-- `php -v` harus 8.4 atau lebih baru.
-- `composer -V` harus 2.
-- `node -v` harus v22.12 atau lebih baru. Kalau lebih lama (di Herd): `herd node:install 24`, lalu `nvm use 24`.
-- `git --version` cukup menampilkan angka versi. Di Mac, bila muncul tawaran memasang *command line developer tools*,
-  tekan **Install**.
+- `node -v` lebih lama dari v22.12 (di Herd): jalankan `herd node:install 24`, lalu `nvm use 24`.
+- `git --version` di Mac menawarkan memasang *command line developer tools*: tekan **Install**.
 - Muncul "command not found" atau "is not recognized": tutup terminal, buka lagi. Masih muncul? Alat itu belum
   terpasang.
 
@@ -154,7 +169,7 @@ Jangan mengirim isi `.env` ke siapa pun, termasuk ke AI.
 
 ### 5. Buat basis data `laku`
 
-Pastikan MySQL menyala (DBngin: **Start**; Laragon: **Start All**).
+Pastikan MySQL atau MariaDB menyala (DBngin: **Start**; Laragon: **Start All**).
 
 Dengan TablePlus:
 

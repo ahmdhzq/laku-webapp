@@ -28,7 +28,7 @@ Tujuannya: skema database, rute, dan lapisan kode ditetapkan sekarang, sehingga 
 | Nomor antrean       | Tabel `queue_counters` dengan lock baris, per warung per hari                 | Atomik, tidak dobel                                           |
 | Realtime            | Event domain sekarang, Reverb nanti. Klien lewat satu modul JS `realtime.js`  | Mengganti polling ke WebSocket tanpa mengubah view            |
 | Foto                | Disk `public`, kolom `photo_path` nullable, ada gambar cadangan               | Tidak memblokir demo                                          |
-| Basis data          | MySQL (lokal dan produksi). Tes memakai SQLite memori                         | Tes cepat. Tes konkurensi nomor antrean ditandai khusus MySQL |
+| Basis data          | MySQL (lokal dan produksi). Tes otomatis Pest memakai SQLite di memori hanya sebagai konfigurasi tes.                         | Tes cepat. Tes konkurensi nomor antrean ditandai khusus MySQL |
 
 
 ## 2. Peran dan cakupan fase
@@ -434,3 +434,4 @@ Keputusan yang dibuat saat membangun boilerplate dan belum diatur di bagian lain
 - 2026-12-14: versi awal. Kerangka fitur dan dokumen proyek ditambahkan.
 - 2026-12-14: tambah bagian 15 Catatan implementasi; rujukan PNG desain diganti nomor dan nama layar.
 - 2026-12-15: lebar layout pelanggan disesuaikan dengan tampilan desktop; lebar uji disamakan menjadi 390 px dan 1440 px.
+- 2026-12-15: MySQL ditegaskan untuk semua anggota; tambah pemetaan uji proposal dan MT-15 di TESTING.md.

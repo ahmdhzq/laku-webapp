@@ -25,6 +25,22 @@ Jalankan: `composer test`. Basis data tes: SQLite memori.
 Data: hasil `php artisan migrate:fresh --seed`. Perangkat: HP atau browser. Cek tampilan di lebar 390 px dan 1440 px.
 Isi kolom "Hasil aktual" dan "Lulus" setelah menjalankan. Jangan memperlihatkan kata sandi atau token di tangkapan layar.
 
+Semua uji manual dan bukti UTS memakai MySQL.
+
+### Tiga uji dari proposal (Bagian H)
+
+| Uji proposal | Skenario manual |
+|---|---|
+| (1) Pemesanan | MT-02 (keranjang), MT-04 (kirim pesanan), MT-05 dan MT-06 (diterima dan dikonfirmasi kasir) |
+| (2) Estimasi dengan 3 pesanan bersamaan, beban dapur berbeda | MT-15; MT-07 sebagai pendukung |
+| (3) Status berubah otomatis tanpa muat ulang | MT-06 (menjadi `A-001`) dan MT-09 (menjadi "Siap diambil") |
+
+"Beban dapur" berarti jumlah pesanan yang sedang dimasak di depan suatu pesanan (0, 1, dan 2). Jumlah porsi tidak
+ikut dihitung.
+
+### Skenario
+
+
 **Merekam demo:** jam aman **10.00 sampai 20.45 WIB**. Kelima warung data contoh buka pada 10.00–21.00 setiap hari;
 di luar jam itu sebagian atau semua warung tidak menerima pesanan. Jam ini berubah bila data seed mengubah jam buka.
 
@@ -44,6 +60,7 @@ di luar jam itu sebagian atau semua warung tidak menerima pesanan. Jam ini berub
 | MT-12 | Warung tutup | Ubah jam buka warung jadi lewat, buka halaman warung | Tombol pesan nonaktif atau ditolak | | - [ ] |
 | MT-13 | Harga dimanipulasi | Ubah harga di DevTools sebelum kirim | Total di server tetap harga database | | - [ ] |
 | MT-14 | Layar kecil | Buka semua layar pelanggan di lebar 390 px | Tidak ada teks atau tombol terpotong | | - [ ] |
+| MT-15 | Estimasi 3 pesanan bersamaan | Antrean Warung Bu Sari kosong (rata-rata 6 menit). Buat 3 pesanan berisi 1, 3, dan 5 porsi, konfirmasi berurutan, lalu tandai pesanan pertama "Siap" | Perkiraan ±6, ±12, ±18 menit. Setelah yang pertama siap, dua lainnya menjadi ±6 dan ±12 tanpa muat ulang | | - [ ] |
 
 ## 3. Hasil yang belum berhasil (wajib diisi jujur)
 
