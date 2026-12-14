@@ -55,7 +55,7 @@ Nama rute (`->name()`) wajib persis seperti ini.
 
 | Layar desain                   | Rute                                      | Nama            | Controller@method               | Fase |
 | ------------------------------ | ----------------------------------------- | --------------- | ------------------------------- | ---- |
-| 01 Landing                     | `GET /welconme`                           | `landing`       | `LandingController@__invoke`    | 1    |
+| 01 Landing                     | `GET /welcome`                           | `landing`       | `LandingController@__invoke`    | 1    |
 | 02 Beranda                     | `GET /`                                   | `home`          | `HomeController@__invoke`       | 1    |
 | 01b Scan QR                    | `GET /scan`                               | `scan`          | `ScanController@__invoke`       | 3    |
 | 11 / hasil cari                | `GET /cari?q=`                            | `search`        | `SearchController@__invoke`     | 2    |

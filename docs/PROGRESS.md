@@ -8,17 +8,17 @@ Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Bekukan kode **
 ## A. Fondasi (Haziq)
 
 - [ ] Repo GitHub, branch `main` dilindungi (wajib PR dan CI hijau)
-- [ ] Skeleton Laravel + MySQL + Pest + Tailwind + Alpine
+- [x] Skeleton Laravel + MySQL + Pest + Tailwind + Alpine
 - [ ] CI GitHub Actions hijau (lint, tes, build)
-- [ ] Semua migrasi (skema bagian 4 arsitektur)
-- [ ] Enum, model, relasi, factories
-- [ ] Seeder (5 warung, menu, jam buka, akun staf dari `.env`)
-- [ ] Actions pesanan (`PlaceOrder`, `ConfirmPayment`, `MarkOrderReady`, `CompleteOrder`, `CancelOrder`)
-- [ ] Services (nomor antrean, kode bayar, estimasi, payload status)
-- [ ] Semua rute terdaftar dengan nama persis, kerangka Fase 2/3 berisi `abort(501)`
-- [ ] Layout, token Tailwind, komponen Blade dasar
+- [x] Semua migrasi (skema bagian 4 arsitektur)
+- [x] Enum, model, relasi, factories
+- [x] Seeder (5 warung, menu, jam buka, akun staf dari `.env`)
+- [x] Actions pesanan (`PlaceOrder`, `ConfirmPayment`, `MarkOrderReady`, `CompleteOrder`, `CancelOrder`)
+- [x] Services (nomor antrean, kode bayar, estimasi, payload status)
+- [x] Semua rute terdaftar dengan nama persis, kerangka Fase 2/3 berisi `abort(501)`
+- [x] Layout, token Tailwind, komponen Blade dasar
 - [ ] `CLAUDE.md` dan `docs/` masuk repo, dokumen desain di `docs/design/`
-- [ ] Tes inti lulus (estimasi, transisi status, kode bayar, alur pesanan)
+- [x] Tes inti lulus (estimasi, transisi status, kode bayar, alur pesanan)
 
 ## B. Fitur Fase 1 (UTS)
 
