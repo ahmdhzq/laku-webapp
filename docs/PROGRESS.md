@@ -54,7 +54,7 @@ Lihat `docs/uts/CHECKLIST.md`.
 - [ ] Pencarian (`search`) dan filter Beranda (buka sekarang, antrean sedikit, terdekat)
 - [ ] Geolokasi untuk jarak
 - [ ] Tiket saya: riwayat
-- [ ] Halaman scan QR dan pembuat QR untuk pemilik
+- [ ] Halaman scan QR dan pembuat QR untuk pemilik (opsional, Fase 3)
 - [ ] Admin: kelola warung
 - [ ] Pengujian end-to-end Playwright
 - [ ] Revisi diagram alur (alur kasir dan status "dimasak")
