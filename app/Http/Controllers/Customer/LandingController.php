@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use Illuminate\View\View;
 
 class LandingController extends Controller
 {
-    public function __invoke(): never
+    public function __invoke(): View
     {
-        abort(501);
+        return view('customer.landing.index');
     }
 }

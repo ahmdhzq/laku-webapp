@@ -107,3 +107,34 @@ it('hanya membolehkan staf membatalkan pesanan yang sudah dimasak, dengan alasan
 
     expect($order->cancelled_by)->toBe('staff')->and($order->cancel_reason)->toBe('Bahan habis');
 });
+
+it('mengabaikan harga yang dimanipulasi pada permintaan HTTP', function () {
+    $this->post(route('order.store', $this->umkm), [
+        'items' => [['menu_id' => $this->menu->id, 'qty' => 1, 'price' => 1, 'unit_price' => 1]],
+        'total' => 1,
+    ])->assertRedirect();
+
+    expect(Order::sole()->total)->toBe(18000);
+});
+
+it('mengembalikan pesan yang jelas lewat HTTP', function () {
+    $this->menu->update(['is_available' => false]);
+
+    $this->from(route('umkm.show', $this->umkm))
+        ->post(route('order.store', $this->umkm), ['items' => [['menu_id' => $this->menu->id, 'qty' => 1]]])
+        ->assertRedirect(route('umkm.show', $this->umkm))
+        ->assertSessionHasErrors(['items' => "{$this->menu->name} sedang habis."]);
+
+    $this->post(route('order.store', $this->umkm), [])->assertSessionHasErrors(['items' => 'Pesanan wajib diisi.']);
+});
+
+it('membatasi pengiriman pesanan 10 per menit', function () {
+    $send = fn () => $this->post(route('order.store', $this->umkm), ['items' => [['menu_id' => $this->menu->id, 'qty' => 1]]]);
+
+    foreach (range(1, 10) as $i) {
+        $send();
+    }
+    $send()->assertSessionHasErrors('items');
+
+    expect(Order::count())->toBe(10);
+});

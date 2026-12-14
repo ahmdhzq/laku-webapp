@@ -8,6 +8,7 @@ use App\Enums\OrderStatus;
 use App\Events\OrderPlaced;
 use App\Events\OrderStatusChanged;
 use App\Models\Menu;
+use App\Models\Order;
 use App\Models\Umkm;
 use App\Models\User;
 use App\Services\OrderStatusPayloadBuilder;
@@ -85,4 +86,20 @@ it('menolak konfirmasi kedua tanpa memakai nomor antrean baru', function () {
 
     expect(fn () => app(ConfirmPayment::class)->handle($order, $this->kasir))->toThrow(ValidationException::class)
         ->and($this->umkm->queueCounters()->sole()->last_number)->toBe(1);
+});
+
+it('berjalan lewat HTTP: pesan, lihat tiket, status berubah, siap', function () {
+    $response = $this->post(route('order.store', $this->umkm), ['items' => [['menu_id' => $this->menu->id, 'qty' => 2]]]);
+
+    $order = Order::sole();
+    $response->assertRedirect(route('order.show', $order->ulid))->assertSessionHas('clear_cart', $this->umkm->slug);
+    expect($order->guest_token)->toBe($response->getCookie('laku_guest')->getValue());
+
+    $this->get(route('order.show', $order->ulid))->assertOk()->assertSee($order->payment_code);
+
+    app(ConfirmPayment::class)->handle($order, $this->kasir);
+    $this->getJson(route('order.status', $order->ulid))->assertJson(['status' => 'dimasak', 'queue_code' => 'A-001']);
+
+    $this->actingAs($this->kasir)->post(route('dapur.ready', $order))->assertRedirect();
+    $this->getJson(route('order.status', $order->ulid))->assertJson(['status' => 'siap_diambil']);
 });
