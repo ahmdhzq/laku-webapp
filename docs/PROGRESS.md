@@ -40,13 +40,9 @@ Tandai kolom Status `- [x]` bila semua kriteria selesai di dokumen fitur sudah d
 - [ ] Minimal dua pengujian awal didokumentasikan di `docs/TESTING.md`
 - [ ] Hasil yang belum berhasil dicatat jujur di `docs/TESTING.md`
 - [ ] Pengujian manual MT-01 sampai MT-14 dijalankan dan diisi
-- [ ] Tangkapan layar tiap tahap alur disimpan di `docs/uts/screenshots/`
+- [ ] Tangkapan layar tiap tahap alur sudah diambil untuk pengumpulan UTS
 
-## D. Berkas UTS
-
-Lihat `docs/uts/CHECKLIST.md`.
-
-## E. Tugas 2 (minggu 9–12)
+## D. Tugas 2 (minggu 9–12)
 
 - [ ] Laravel Reverb: broadcast `OrderStatusChanged`, `realtime.js` diganti ke Echo
 - [ ] Papan dapur nyata (08) dengan pembaruan langsung

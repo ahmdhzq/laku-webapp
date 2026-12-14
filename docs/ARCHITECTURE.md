@@ -251,7 +251,7 @@ app/
 config/laku.php
 database/{migrations,factories,seeders}
 database/seeders/images/        gambar contoh menu dan warung (disalin ke disk public saat seed)
-docs/{PROJECT.md,ARCHITECTURE.md,PROGRESS.md,TESTING.md,PANDUAN-TIM.md,seed-format.md,features/,uts/}
+docs/{PROJECT.md,ARCHITECTURE.md,PROGRESS.md,TESTING.md,PANDUAN-TIM.md,seed-format.md,features/}
 CLAUDE.md
 .github/pull_request_template.md
 resources/
@@ -383,7 +383,6 @@ seluruh `owner.*`, `admin.*`, `search`, `scan`, kanal broadcast, Playwright.
 | `docs/PROGRESS.md`     | Checklist kemajuan seluruh proyek                                |
 | `docs/TESTING.md`      | Daftar tes otomatis, pengujian manual, hasil yang belum berhasil |
 | `docs/features/*.md`   | Kontrak, file milik, dan checklist per fitur                     |
-| `docs/uts/*`           | Checklist pengumpulan UTS                                        |
 | `docs/seed-format.md`  | Format data seed `umkms.json`                                    |
 | `docs/PANDUAN-TIM.md`  | Panduan kerja anggota tim: persiapan, git, dan prompt AI         |
 
