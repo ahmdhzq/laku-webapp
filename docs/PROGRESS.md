@@ -39,7 +39,7 @@ Tandai kolom Status `- [x]` bila semua kriteria selesai di dokumen fitur sudah d
 - [ ] Alur penuh berjalan dari awal sampai akhir (pesan → konfirmasi → tiket → siap → selesai)
 - [ ] Minimal dua pengujian awal didokumentasikan di `docs/TESTING.md`
 - [ ] Hasil yang belum berhasil dicatat jujur di `docs/TESTING.md`
-- [ ] Pengujian manual MT-01 sampai MT-14 dijalankan dan diisi
+- [ ] Pengujian manual MT-01 sampai MT-15 dijalankan dan diisi
 - [ ] Tangkapan layar tiap tahap alur sudah diambil untuk pengumpulan UTS
 
 ## D. Tugas 2 (minggu 9–12)
