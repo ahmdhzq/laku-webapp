@@ -359,13 +359,18 @@ pojok-camilan-contoh. Tiap warung 4 sampai 7 menu, minimal satu menu is_availabl
 queue_prefix berbeda tiap warung (A sampai E).
 Jam buka wajib sama dengan data di SeedData.php, dan closed_days kosong.
 Semua nama, alamat, dan telepon harus rekaan. Harga berupa angka tanpa titik.
-Untuk cover dan photo, pakai hanya nama berkas .svg yang muncul di SeedData.php.
+Untuk cover dan photo, pakai nama berkas foto yang saya sebut di bawah (tulis persis, termasuk ekstensi). Kalau
+saya tidak menyebut apa pun, pakai nama berkas .svg yang muncul di SeedData.php.
+Nama berkas foto saya: (tulis di sini, misalnya baso-urat.jpg, atau kosongkan)
 Balas dengan isi berkas lengkap saja (JSON yang valid, tanpa komentar), lalu daftar singkat isinya.
 ```
 
 Lalu: di VS Code buat folder `data` di dalam `database/seeders`, buat berkas `umkms.json`, tempel, simpan. Cek
 dengan `php artisan migrate:fresh --seed` (menghapus isi basis data di laptopmu) lalu `composer test`. Error?
 Salin pesannya ke AI.
+
+Pakai foto sendiri? Taruh berkasnya di `database/seeders/images/`, samakan namanya persis dengan isi `umkms.json`, lalu
+jalankan `php artisan migrate:fresh --seed` lagi. Rinciannya ada di [seed-format.md](seed-format.md#memasang-foto-sendiri).
 
 ### Lovita (b): uji manual MT-01 sampai MT-15
 
@@ -460,6 +465,11 @@ Untuk Laragon, pastikan **Tools > Path > Add Laragon to Path** sudah dijalankan.
 
 **`npm` ditolak di PowerShell** (*running scripts is disabled*). Ketik `npm.cmd` sebagai ganti `npm`, misalnya
 `npm.cmd run dev`.
+
+**Foto warung atau menu tidak muncul (hanya ikon abu-abu).** Cek tiga hal: berkas ada di `database/seeders/images/`,
+namanya di `umkms.json` sama persis dengan nama berkas (termasuk `.jpg`), dan `php artisan migrate:fresh --seed` sudah
+dijalankan setelah berkas ditaruh. Foto yang rusak (bukan ikon abu-abu) berarti tautan `public/storage` belum ada:
+jalankan `php artisan storage:link`.
 
 **Halaman tampil tanpa gaya atau muncul `Vite manifest not found`.** `npm run dev` belum berjalan di terminal pertama.
 
