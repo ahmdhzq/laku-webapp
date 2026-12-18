@@ -1,25 +1,27 @@
-@props(['order'])
+@props([
+    'order',
+    'title' => 'Rincian pesanan',
+])
 
-<section {{ $attributes->class('rounded-xl border border-line px-4 py-2') }}>
-    <h2 class="py-1 text-[15px] font-bold">Rincian pesanan</h2>
-    <ul>
+<div class="rounded-2xl border border-line bg-white p-5">
+    <h2 class="text-[15px] font-bold text-ink">{{ $title }}</h2>
+    <p class="mt-0.5 text-xs text-muted">{{ $order->umkm->name }}</p>
+
+    <div class="mt-4 space-y-2.5">
         @foreach ($order->items as $item)
-            <li class="flex justify-between gap-3 border-b border-dashed border-line py-2 text-sm">
-                <span>
-                    {{ $item->qty }}× {{ $item->name }}
-                    @if ($item->note)
-                        <span class="block text-xs text-muted">{{ $item->note }}</span>
-                    @endif
+            <div class="flex items-start justify-between gap-3 text-sm">
+                <span class="text-ink">
+                    {{ $item->quantity }}x {{ $item->menu_name }}
                 </span>
-                <x-ui.price :amount="$item->subtotal" />
-            </li>
+                <span class="shrink-0 font-medium text-ink">
+                    {{ \App\Support\Money::format($item->subtotal) }}
+                </span>
+            </div>
         @endforeach
-    </ul>
-    @if ($order->note)
-        <p class="py-2 text-xs text-muted">Catatan: {{ $order->note }}</p>
-    @endif
-    <p class="flex justify-between py-2 text-sm font-bold">
-        <span>Total (bayar tunai)</span>
-        <x-ui.price :amount="$order->total" />
-    </p>
-</section>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between border-t border-dashed border-line pt-3 text-sm font-bold text-ink">
+        <span>Total</span>
+        <span>{{ \App\Support\Money::format($order->total) }}</span>
+    </div>
+</div>
