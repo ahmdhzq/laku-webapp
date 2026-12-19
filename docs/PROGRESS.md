@@ -7,7 +7,7 @@ Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Jadwal pengerja
 
 ## A. Fondasi (Haziq)
 
-- [ ] Repo GitHub, branch `main` dilindungi (wajib PR dan CI hijau)
+- [x] Repo GitHub, branch `main` dilindungi (wajib PR dan CI hijau)
 - [x] Skeleton Laravel + MySQL + Pest + Tailwind + Alpine
 - [x] CI GitHub Actions hijau (lint, tes, build)
 - [x] Semua migrasi (skema bagian 4 arsitektur)

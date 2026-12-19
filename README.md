@@ -280,10 +280,8 @@ pesan commit bergaya Conventional Commits, serta `composer lint` dan `composer t
 
 ## Tim
 
-| Nama | Peran |
-|---|---|
-| Haziq | Arsitektur, backend, dan integrasi |
-| Irsyad | Halaman kasir |
-| Jendriadi | Tampilan jelajah warung, keranjang, dan pemesanan |
-| Bintang | Tampilan tiket pelanggan dan papan dapur |
-| Lovita | Data contoh, pengujian manual, dan dokumentasi |
+- [Haziq](https://github.com/ahmdhzq)
+- [Irsyad](https://github.com/RenieraE)
+- [Jendriadi](https://github.com/JForJEN)
+- [Bintang](https://github.com/bintangaulizul180402-lgtm)
+- [Lovita](https://github.com/lovita11)
