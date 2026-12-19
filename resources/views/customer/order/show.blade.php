@@ -2,18 +2,20 @@
 
 @section('title', 'Pesanan '.$order->payment_code)
 
-@section('top')
-    <x-ui.top-bar title="Pesananmu" :back="route('tickets.index')" class="lg:static lg:mx-auto lg:w-full lg:max-w-2xl" />
-@endsection
-
 @section('content')
-    <x-order.live :payload="$payload" class="space-y-4 p-4 lg:mx-auto lg:w-full lg:max-w-2xl">
+<div class="mx-auto max-w-6xl px-4 pb-20 pt-5 lg:px-6">
+    <a href="{{ route('tickets.index') }}" class="mb-4 inline-block text-sm font-semibold text-primary hover:underline">← Tiket saya</a>
+
+    <x-order.live :payload="$payload">
         @error('status')
-            <p role="alert" class="rounded-lg bg-warm-bg px-3 py-2 text-xs text-warm-ink">{{ $message }}</p>
+            <p role="alert" class="mb-4 rounded-lg bg-warm-bg px-3 py-2 text-xs text-warm-ink">{{ $message }}</p>
         @enderror
 
-        @include('customer.order.partials.'.$partial)
+        <div class="mx-auto max-w-lg lg:max-w-2xl">
+            @include('customer.order.partials.'.$partial)
+        </div>
     </x-order.live>
+</div>
 @endsection
 
 @section('bottom')

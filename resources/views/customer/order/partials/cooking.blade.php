@@ -1,18 +1,20 @@
-{{-- Layar 05 (tiket). --}}
-<x-order.ticket :order="$order" :payload="$payload" heading="Nomor antrean">
-    <p class="mt-3 text-sm font-bold">
-        Perkiraan ±<span x-text="order.estimate_minutes">{{ $payload['estimate_minutes'] }}</span> menit
-    </p>
-    <p class="text-xs">
-        <span x-text="order.ahead_count">{{ $payload['ahead_count'] }}</span> pesanan di depanmu
-    </p>
-</x-order.ticket>
+<div class="space-y-4">
+    <x-order.ticket :order="$order" :payload="$payload" />
 
-<x-order.timeline :entries="$payload['timeline']" />
+    <div class="rounded-2xl border border-line bg-white p-5">
+        <h2 class="text-[15px] font-bold text-ink">Linimasa pesanan</h2>
+        <div class="mt-4">
+            <x-order.timeline :entries="$payload['timeline']" />
+        </div>
+    </div>
 
-<a href="{{ route('umkm.show', $order->umkm) }}" class="block rounded-xl border border-line px-4 py-3">
-    <span class="block text-[15px] font-bold">{{ $order->umkm->name }}</span>
-    <span class="block text-xs text-muted">{{ $order->umkm->address }}</span>
-</a>
+    <div class="rounded-2xl border border-line bg-white p-5">
+        <p class="text-xs text-muted">Warung</p>
+        <h2 class="mt-1 text-[15px] font-bold text-ink">{{ $order->umkm->name }}</h2>
+        <p class="mt-0.5 text-xs text-muted">{{ $order->umkm->address }}</p>
+    </div>
 
-<x-order.summary :order="$order" />
+    <x-order.summary :order="$order" />
+
+    <p class="text-center text-xs text-muted">Halaman ini diperbarui otomatis.</p>
+</div>
