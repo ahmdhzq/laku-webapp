@@ -34,17 +34,17 @@ Acuan tampilan adalah gambar desain yang dibagikan Haziq; AI tidak bisa membuka 
 - `tests/Feature/KasirFlowTest.php`, `tests/Feature/TenantIsolationTest.php`
 
 ## Kriteria selesai
-- [ ] Daftar "Menunggu konfirmasi" menampilkan kode bayar, waktu pesan, item, dan total
-- [ ] Tombol "Konfirmasi pembayaran" memberi nomor antrean (`A-001`, `A-002`, dst) dan memindahkan pesanan ke daftar "Dimasak"
-- [ ] Daftar "Dimasak" menampilkan nomor antrean, item, dan tombol "Siap"
-- [ ] Tombol "Selesai" untuk pesanan siap diambil
-- [ ] "Batalkan" meminta alasan (wajib untuk pesanan yang sudah dimasak)
-- [ ] Kasir warung A tidak bisa melihat atau mengubah pesanan warung B (403)
+- [x] Daftar "Menunggu konfirmasi" menampilkan kode bayar, waktu pesan, item, dan total
+- [x] Tombol "Konfirmasi pembayaran" memberi nomor antrean (`A-001`, `A-002`, dst) dan memindahkan pesanan ke daftar "Dimasak"
+- [x] Daftar "Dimasak" menampilkan nomor antrean, item, dan tombol "Siap"
+- [x] Tombol "Selesai" untuk pesanan siap diambil
+- [x] "Batalkan" meminta alasan (wajib untuk pesanan yang sudah dimasak)
+- [x] Kasir warung A tidak bisa melihat atau mengubah pesanan warung B (403)
 - [ ] Tampilan sama dengan desain 07 (gambar desain berukuran 1280 px); rapi di 390px dan 1440px
 
 ## Tes wajib
-- [ ] `Feature/KasirFlowTest`: konfirmasi memberi nomor antrean, mengubah status, dan mencatat `confirmed_by`
-- [ ] `Feature/TenantIsolationTest`: kasir warung A mendapat 403 untuk konfirmasi dan batal pesanan warung B
+- [x] `Feature/KasirFlowTest`: konfirmasi memberi nomor antrean, mengubah status, dan mencatat `confirmed_by`
+- [x] `Feature/TenantIsolationTest`: kasir warung A mendapat 403 untuk konfirmasi dan batal pesanan warung B
 
 ## Di luar cakupan
 Login dan logout (boilerplate), migrasi, model, Action, Service, papan dapur, realtime.

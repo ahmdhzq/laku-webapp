@@ -28,7 +28,7 @@ Tenggat UTS: **20 Desember 2026** (periksa jam pastinya di LMS). Jadwal pengerja
 | Pesan dan keranjang | `features/pesan-dan-keranjang.md` | Haziq | Jendriadi | - [ ] |
 | Tiket pelanggan | `features/tiket-pelanggan.md` | Haziq | Bintang | - [ ] |
 | Autentikasi staf | `features/autentikasi-staf.md` | Haziq | Haziq | - [ ] |
-| Kasir | `features/kasir.md` | Irsyad | Irsyad | - [ ] |
+| Kasir | `features/kasir.md` | Irsyad | Irsyad | - [x] |
 | Kedaluwarsa pesanan | `features/kedaluwarsa-pesanan.md` | Haziq | – | - [ ] |
 | Dapur (statis) | `features/dapur.md` | Bintang | Bintang | - [ ] |
 
