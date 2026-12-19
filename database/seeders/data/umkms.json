@@ -1,0 +1,364 @@
+[
+  {
+    "name": "Warung Bu Sari",
+    "slug": "warung-bu-sari",
+    "category": "nasi",
+    "description": "Masakan rumahan.",
+    "address": "Jl. Contoh No. 12, Nganjuk (alamat rekaan)",
+    "latitude": -7.6066,
+    "longitude": 111.905,
+    "phone": "0000-000-0001",
+    "queue_prefix": "A",
+    "avg_minutes_per_order": 6,
+    "cover": "cover-nasi.jpg",
+    "hours": {
+      "default": {
+        "opens_at": "07:00",
+        "closes_at": "21:00"
+      },
+      "closed_days": []
+    },
+    "menus": [
+      {
+        "name": "Nasi Goreng Spesial",
+        "description": "Nasi goreng telur mata sapi, ayam suwir, dan kerupuk.",
+        "price": 18000,
+        "category": "makanan",
+        "photo": "menu-nasi-goreng-spesial.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Nasi Campur",
+        "description": "Nasi dengan ayam, orek tempe, sayur, dan sambal.",
+        "price": 16000,
+        "category": "makanan",
+        "photo": "menu-nasi-campur.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Nasi Ayam Geprek",
+        "description": "Ayam goreng tepung geprek dengan sambal bawang.",
+        "price": 17000,
+        "category": "makanan",
+        "photo": "menu-ayam-geprek.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Nasi Pecel",
+        "description": "Sayur rebus, sambal kacang, tempe, dan peyek.",
+        "price": 12000,
+        "category": "makanan",
+        "photo": "menu-nasi-pecel.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Rawon Daging",
+        "description": "Kuah kluwek dengan daging sapi dan telur asin.",
+        "price": 25000,
+        "category": "makanan",
+        "photo": "menu-rawon.jpg",
+        "is_available": false,
+        "is_best_seller": false
+      },
+      {
+        "name": "Es Teh Manis",
+        "description": "Teh melati dingin.",
+        "price": 4000,
+        "category": "minuman",
+        "photo": "menu-es-teh-manis.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      }
+    ]
+  },
+  {
+    "name": "Kedai Es Segar",
+    "slug": "kedai-es-segar",
+    "category": "minuman",
+    "description": "Aneka es dan jus buah.",
+    "address": "Jl. Contoh No. 22, Nganjuk (alamat rekaan)",
+    "latitude": -7.6037,
+    "longitude": 111.9021,
+    "phone": "0000-000-0002",
+    "queue_prefix": "B",
+    "avg_minutes_per_order": 3,
+    "cover": "cover-minuman.jpg",
+    "hours": {
+      "default": {
+        "opens_at": "09:00",
+        "closes_at": "22:00"
+      },
+      "closed_days": []
+    },
+    "menus": [
+      {
+        "name": "Es Campur",
+        "description": "Kolang-kaling, cincau, tape, dan sirup.",
+        "price": 10000,
+        "category": "minuman",
+        "photo": "menu-es-campur.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Es Jeruk Peras",
+        "description": "Jeruk peras segar.",
+        "price": 7000,
+        "category": "minuman",
+        "photo": "menu-es-jeruk-peras.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Jus Alpukat",
+        "description": "Alpukat dengan susu cokelat.",
+        "price": 12000,
+        "category": "minuman",
+        "photo": "menu-jus-alpukat.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Es Dawet",
+        "description": "Dawet, santan, dan gula aren.",
+        "price": 8000,
+        "category": "minuman",
+        "photo": "menu-es-dawet.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Jus Mangga",
+        "description": "Mangga segar tanpa pengawet.",
+        "price": 11000,
+        "category": "minuman",
+        "photo": "menu-jus-mangga.jpg",
+        "is_available": false,
+        "is_best_seller": false
+      },
+      {
+        "name": "Pisang Bakar",
+        "description": "Pisang bakar cokelat keju.",
+        "price": 12000,
+        "category": "camilan",
+        "photo": "menu-pisang-bakar.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      }
+    ]
+  },
+  {
+    "name": "Mie Bakso Contoh Jaya",
+    "slug": "mie-bakso-contoh-jaya",
+    "category": "mie_bakso",
+    "description": "Bakso sapi dan mie ayam.",
+    "address": "Jl. Contoh No. 32, Nganjuk (alamat rekaan)",
+    "latitude": -7.6024,
+    "longitude": 111.9072,
+    "phone": "0000-000-0003",
+    "queue_prefix": "C",
+    "avg_minutes_per_order": 5,
+    "cover": "cover-mie-bakso.jpg",
+    "hours": {
+      "default": {
+        "opens_at": "09:00",
+        "closes_at": "21:00"
+      },
+      "closed_days": []
+    },
+    "menus": [
+      {
+        "name": "Bakso Urat",
+        "description": "Bakso urat dengan mie dan sayur.",
+        "price": 17000,
+        "category": "makanan",
+        "photo": "menu-bakso-urat.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Mie Ayam Biasa",
+        "description": "Mie ayam kecap dengan sawi.",
+        "price": 12000,
+        "category": "makanan",
+        "photo": "menu-mie-ayam.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Mie Ayam Bakso",
+        "description": "Mie ayam dengan dua butir bakso.",
+        "price": 16000,
+        "category": "makanan",
+        "photo": "menu-mie-ayam-bakso.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Bakso Beranak",
+        "description": "Satu bakso besar berisi bakso kecil.",
+        "price": 22000,
+        "category": "makanan",
+        "photo": "menu-bakso-beranak.jpg",
+        "is_available": false,
+        "is_best_seller": false
+      },
+      {
+        "name": "Pangsit Goreng",
+        "description": "Lima buah pangsit goreng.",
+        "price": 7000,
+        "category": "camilan",
+        "photo": "menu-pangsit-goreng.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Es Jeruk",
+        "description": "Jeruk peras dingin.",
+        "price": 6000,
+        "category": "minuman",
+        "photo": "menu-es-jeruk.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      }
+    ]
+  },
+  {
+    "name": "Sate Arang Contoh",
+    "slug": "sate-arang-contoh",
+    "category": "sate",
+    "description": "Sate dibakar di atas arang.",
+    "address": "Jl. Contoh No. 42, Nganjuk (alamat rekaan)",
+    "latitude": -7.6102,
+    "longitude": 111.9003,
+    "phone": "0000-000-0004",
+    "queue_prefix": "D",
+    "avg_minutes_per_order": 8,
+    "cover": "cover-sate.jpg",
+    "hours": {
+      "default": {
+        "opens_at": "10:00",
+        "closes_at": "23:00"
+      },
+      "closed_days": []
+    },
+    "menus": [
+      {
+        "name": "Sate Ayam",
+        "description": "Sepuluh tusuk dengan bumbu kacang.",
+        "price": 18000,
+        "category": "makanan",
+        "photo": "menu-sate-ayam.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Sate Kambing",
+        "description": "Sepuluh tusuk dengan kecap dan bawang.",
+        "price": 30000,
+        "category": "makanan",
+        "photo": "menu-sate-kambing.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Gulai Kambing",
+        "description": "Semangkuk gulai hangat.",
+        "price": 20000,
+        "category": "makanan",
+        "photo": "menu-gulai-kambing.jpg",
+        "is_available": false,
+        "is_best_seller": false
+      },
+      {
+        "name": "Lontong",
+        "description": "Dua potong lontong.",
+        "price": 5000,
+        "category": "makanan",
+        "photo": "menu-lontong.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Teh Hangat",
+        "description": "Teh tubruk hangat.",
+        "price": 4000,
+        "category": "minuman",
+        "photo": "menu-teh-hangat.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      }
+    ]
+  },
+  {
+    "name": "Pojok Camilan Contoh",
+    "slug": "pojok-camilan-contoh",
+    "category": "camilan",
+    "description": "Gorengan dan jajanan sore.",
+    "address": "Jl. Contoh No. 52, Nganjuk (alamat rekaan)",
+    "latitude": -7.5988,
+    "longitude": 111.911,
+    "phone": "0000-000-0005",
+    "queue_prefix": "E",
+    "avg_minutes_per_order": 4,
+    "cover": "cover-camilan.jpg",
+    "hours": {
+      "default": {
+        "opens_at": "08:00",
+        "closes_at": "22:00"
+      },
+      "closed_days": []
+    },
+    "menus": [
+      {
+        "name": "Tahu Crispy",
+        "description": "Tahu goreng tepung dengan bubuk cabai.",
+        "price": 10000,
+        "category": "camilan",
+        "photo": "menu-tahu-crispy.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Cireng Bumbu Rujak",
+        "description": "Cireng dengan saus rujak.",
+        "price": 10000,
+        "category": "camilan",
+        "photo": "menu-cireng.jpg",
+        "is_available": true,
+        "is_best_seller": true
+      },
+      {
+        "name": "Singkong Keju",
+        "description": "Singkong empuk dengan parutan keju.",
+        "price": 13000,
+        "category": "camilan",
+        "photo": "menu-singkong-keju.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      },
+      {
+        "name": "Sosis Bakar",
+        "description": "Dua sosis bakar saus pedas manis.",
+        "price": 12000,
+        "category": "camilan",
+        "photo": "menu-sosis-bakar.jpg",
+        "is_available": false,
+        "is_best_seller": false
+      },
+      {
+        "name": "Es Krim Cokelat",
+        "description": "Es krim cokelat dengan taburan cokelat.",
+        "price": 9000,
+        "category": "minuman",
+        "photo": "menu-es-krim-cokelat.jpg",
+        "is_available": true,
+        "is_best_seller": false
+      }
+    ]
+  }
+]
