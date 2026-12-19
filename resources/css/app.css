@@ -11,6 +11,9 @@
 
 /* Token desain: docs/ARCHITECTURE.md bagian 9. */
 @theme {
+    /* Tampilan desktop dimulai di 768 px, bukan 1024 px. Semua awalan `lg:` mengikuti angka ini. */
+    --breakpoint-lg: 48rem;
+
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
