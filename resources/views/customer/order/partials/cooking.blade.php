@@ -1,10 +1,10 @@
 <div class="space-y-4">
-    <x-order.ticket :order="$order" :ahead-count="$aheadCount ?? 0" />
+    <x-order.ticket :order="$order" :payload="$payload" />
 
     <div class="rounded-2xl border border-line bg-white p-5">
         <h2 class="text-[15px] font-bold text-ink">Linimasa pesanan</h2>
         <div class="mt-4">
-            <x-order.timeline :order="$order" />
+            <x-order.timeline :entries="$payload['timeline']" />
         </div>
     </div>
 

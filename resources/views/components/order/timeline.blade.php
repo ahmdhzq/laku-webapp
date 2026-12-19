@@ -1,40 +1,43 @@
-@props(['order'])
+@props(['entries'])
 
 @php
-    $status = $order->status->value;
-    $step = match ($status) {
-        'menunggu_konfirmasi' => 1,
-        'dimasak' => 3,
-        'siap_diambil', 'selesai' => 4,
-        default => 0,
-    };
-
-    $items = [
-        1 => 'Pesanan dibuat',
-        2 => 'Dikonfirmasi kasir',
-        3 => 'Sedang dimasak',
-        4 => 'Siap diambil',
+    $steps = [
+        'menunggu_konfirmasi' => 'Pesanan dibuat',
+        'dimasak' => 'Dikonfirmasi, sedang dimasak',
+        'siap_diambil' => 'Siap diambil',
     ];
+    $times = collect($entries)->pluck('at', 'status');
+    $current = collect(array_keys($steps))->filter(fn ($status) => $times->has($status))->last();
 @endphp
 
-<ol class="space-y-4">
-    @foreach ($items as $num => $label)
+<ol {{ $attributes->class('space-y-4') }}>
+    @foreach ($steps as $status => $label)
+        @php
+            $reached = $times->has($status);
+            $isCurrent = $status === $current;
+        @endphp
         <li class="relative flex items-center gap-3">
             @if (! $loop->last)
-                <span class="absolute left-[7px] top-5 h-6 w-px border-l border-dashed {{ $step > $num ? 'border-primary' : 'border-line' }}"></span>
+                <span class="absolute left-[7px] top-5 h-6 w-px border-l border-dashed {{ $reached && ! $isCurrent ? 'border-primary' : 'border-line' }}" aria-hidden="true"></span>
             @endif
 
-            @if ($step > $num)
-                <span class="h-4 w-4 shrink-0 rounded-full bg-primary"></span>
-            @elseif ($step === $num)
-                <span class="h-4 w-4 shrink-0 rounded-full bg-primary ring-4 ring-primary-soft"></span>
-            @else
-                <span class="h-4 w-4 shrink-0 rounded-full bg-line"></span>
-            @endif
+            <span @class([
+                'h-4 w-4 shrink-0 rounded-full',
+                'bg-primary ring-4 ring-primary-soft' => $isCurrent,
+                'bg-primary' => $reached && ! $isCurrent,
+                'bg-line' => ! $reached,
+            ]) aria-hidden="true"></span>
 
-            <span class="text-sm {{ $step === $num ? 'font-bold text-primary' : ($step > $num ? 'font-medium text-ink' : 'text-muted') }}">
-                {{ $label }}
-            </span>
+            <span @class([
+                'flex-1 text-sm',
+                'font-bold text-primary' => $isCurrent,
+                'font-medium text-ink' => $reached && ! $isCurrent,
+                'text-muted' => ! $reached,
+            ])>{{ $label }}</span>
+
+            @if ($reached)
+                <time datetime="{{ $times[$status] }}" class="text-xs text-muted">{{ \Illuminate\Support\Carbon::parse($times[$status])->format('H.i') }}</time>
+            @endif
         </li>
     @endforeach
 </ol>

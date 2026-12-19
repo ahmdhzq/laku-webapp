@@ -9,19 +9,31 @@
         <p class="mt-1 text-xs text-muted">Menutup halaman tidak membatalkan pesanan.</p>
     </div>
 
+    {{-- Layar 04b: muncul bila pesanan belum dikonfirmasi lewat batas waktu. --}}
+    <div x-data="{ overdue: {{ $order->confirm_overdue ? 'true' : 'false' }} }"
+        x-init="overdue || setTimeout(() => overdue = true, {{ max(0, (int) now()->diffInMilliseconds($order->confirmOverdueAt(), false)) }})"
+        x-show="overdue" x-cloak class="rounded-2xl border border-line bg-white p-4">
+        <p class="text-[15px] font-bold text-ink">Belum dikonfirmasi?</p>
+        <p class="mt-1 text-xs text-muted">
+            Segera datangi kasir. Pesanan yang belum dibayar dalam {{ config('laku.pending_expiry_minutes') }} menit dibatalkan otomatis.
+        </p>
+    </div>
+
     <x-order.summary :order="$order" />
 
-    <form
-        method="POST"
-        action="{{ route('order.cancel', $order) }}"
-        onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')"
-    >
-        @csrf
-        <button
-            type="submit"
-            class="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-bold text-danger transition hover:bg-red-50"
+    @if ($canCancel)
+        <form
+            method="POST"
+            action="{{ route('order.cancel', $order->ulid) }}"
+            onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')"
         >
-            Batalkan pesanan
-        </button>
-    </form>
+            @csrf
+            <button
+                type="submit"
+                class="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-bold text-danger transition hover:bg-red-50"
+            >
+                Batalkan pesanan
+            </button>
+        </form>
+    @endif
 </div>

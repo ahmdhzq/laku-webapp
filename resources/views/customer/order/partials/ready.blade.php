@@ -9,18 +9,8 @@
             </svg>
         </div>
         <p class="mt-3 text-5xl font-bold tracking-wide">{{ $order->queue_code }}</p>
+        <p class="mt-1 text-xs opacity-90">{{ $order->umkm->name }}</p>
         <p class="mt-3 text-sm opacity-95">Tunjukkan layar ini di konter.</p>
-    </div>
-
-    <div class="space-y-3 rounded-2xl border border-line bg-white p-5">
-        <div>
-            <p class="text-xs text-muted">Nomor antrean</p>
-            <p class="text-[15px] font-bold text-ink">{{ $order->queue_code }}</p>
-        </div>
-        <div>
-            <p class="text-xs text-muted">Estimasi</p>
-            <p class="text-[15px] font-bold text-ink">0 menit (Pesanan siap)</p>
-        </div>
     </div>
 
     <x-order.summary :order="$order" title="Ringkasan pesanan" />

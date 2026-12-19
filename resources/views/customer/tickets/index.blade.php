@@ -1,11 +1,10 @@
 @extends('layouts.customer')
 
+@section('title', 'Tiket saya')
+
 @section('content')
 @php
-    $tab = $tab ?? request('tab', 'aktif');
-    $list = $tab === 'riwayat'
-        ? ($historyOrders ?? $history ?? collect())
-        : ($activeOrders ?? $active ?? collect());
+    $list = $tab === 'riwayat' ? $history : $active;
 @endphp
 
 <div class="mx-auto max-w-6xl px-4 pb-24 pt-5 lg:px-6">
@@ -63,7 +62,7 @@
                 @endphp
 
                 <a
-                    href="{{ route('order.show', $order) }}"
+                    href="{{ route('order.show', $order->ulid) }}"
                     class="block rounded-2xl border border-line bg-white p-4 transition hover:border-primary"
                 >
                     <div class="flex items-start justify-between gap-3">
@@ -82,7 +81,7 @@
                                 @if ($statusValue === 'menunggu_konfirmasi')
                                     Tunjukkan ke kasir
                                 @elseif ($statusValue === 'dimasak')
-                                    Estimasi: {{ $order->estimate_minutes ?? 0 }} menit
+                                    Sedang dimasak
                                 @elseif ($statusValue === 'siap_diambil')
                                     Ambil di konter
                                 @elseif ($statusValue === 'dibatalkan')
@@ -107,4 +106,8 @@
         </div>
     @endif
 </div>
+@endsection
+
+@section('bottom')
+    <x-ui.bottom-nav active="tickets" />
 @endsection
