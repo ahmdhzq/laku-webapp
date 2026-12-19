@@ -1,12 +1,91 @@
-# LAKU - Layanan Antrian Kuliner UMKM
+<h1 align="center">LAKU</h1>
+<p align="center"><b>Layanan Antrian Kuliner UMKM</b><br>Nikmati kuliner bebas antrean.</p>
 
-Platform web antrean dan pemesanan untuk banyak warung UMKM. Pelanggan memesan dari HP, membayar tunai di kasir,
-dan mendapat tiket antrean elektronik.
+<p align="center">
+  <a href="https://github.com/ahmdhzq/laku-webapp/actions/workflows/ci.yml"><img src="https://github.com/ahmdhzq/laku-webapp/actions/workflows/ci.yml/badge.svg" alt="Status CI"></a>
+  <img src="https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white" alt="PHP 8.4">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8">
+</p>
 
-Baca dulu: [`CLAUDE.md`](CLAUDE.md), [`docs/PROJECT.md`](docs/PROJECT.md),
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), dan [`docs/features/`](docs/features/README.md).
+LAKU adalah platform web antrean dan pemesanan untuk banyak warung UMKM sekaligus. Pelanggan membuka daftar warung dari
+HP, memilih menu, mengirim pesanan, lalu membayar tunai di kasir. Sistem memberi **tiket antrean elektronik** dengan
+nomor urut dan perkiraan waktu tunggu yang diperbarui otomatis. Tidak perlu memasang aplikasi dan tidak perlu membuat akun.
 
-Anggota tim: mulai dari [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md).
+## Fitur
+
+- **Banyak warung dalam satu platform.** Beranda menampilkan jam buka, jarak, dan jumlah antrean tiap warung; halaman
+  warung menampilkan menu per kategori, menu terlaris, dan penanda menu habis.
+- **Pesan tanpa akun.** Pelanggan dikenali lewat cookie. Keranjang tersimpan di perangkat, dan harga selalu dihitung ulang
+  di server sehingga tidak bisa dimanipulasi dari browser.
+- **Tiket antrean elektronik.** Nomor antrean per warung per hari (contoh `A-012`), perkiraan waktu tunggu, dan linimasa
+  status. Halaman berubah otomatis tanpa muat ulang saat kasir mengubah status pesanan.
+- **Pembayaran tunai di kasir.** Pesanan baru mendapat kode bayar unik (contoh `P-4821`) yang ditunjukkan ke kasir.
+- **Perkiraan waktu tunggu yang transparan.** `(jumlah pesanan yang sedang dimasak di depan + 1) × rata-rata menit per pesanan warung`.
+- **Pembatalan otomatis.** Pesanan yang tidak dibayar dalam 30 menit dibatalkan oleh penjadwal.
+- **Data antarwarung terpisah.** Staf (pemilik, kasir, dapur) hanya dapat melihat dan mengubah pesanan warungnya sendiri,
+  ditegakkan oleh kebijakan otorisasi dan diuji otomatis.
+
+## Cara kerja
+
+1. Pelanggan memilih warung dan menu, lalu mengirim pesanan. Status: **menunggu konfirmasi**, dengan kode bayar.
+2. Pelanggan menunjukkan kode ke kasir dan membayar tunai.
+3. Kasir mengonfirmasi. Sistem memberi **nomor antrean** dan status berubah menjadi **dimasak**.
+4. Dapur selesai memasak, status menjadi **siap diambil**.
+5. Pelanggan mengambil pesanan di konter, lalu pesanan **selesai**.
+
+## Teknologi
+
+| Lapisan | Pilihan |
+|---|---|
+| Backend | PHP 8.4, Laravel 13 |
+| Basis data | MySQL 8 |
+| Tampilan | Blade, Tailwind CSS 4, Alpine.js 3, Vite |
+| Tes dan mutu | Pest, Laravel Pint, GitHub Actions |
+
+## Arsitektur singkat
+
+- Controller tipis dan Blade tanpa logika bisnis.
+- Setiap perubahan status pesanan hanya lewat kelas di `app/Actions/Orders`: `PlaceOrder`, `ConfirmPayment`,
+  `MarkOrderReady`, `CompleteOrder`, `CancelOrder`. Tiap transisi dicatat di log status dan dikunci di tingkat basis data.
+- `app/Services` berisi penghitung estimasi, pembuat nomor antrean yang aman terhadap konkurensi, pembuat kode bayar, dan
+  pembentuk data status yang sama untuk polling sekarang dan siaran realtime nanti.
+- Uang disimpan sebagai bilangan bulat rupiah, zona waktu `Asia/Jakarta`.
+- Detail lengkap: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Status dan rencana
+
+| Selesai | Sedang dikerjakan | Direncanakan |
+|---|---|---|
+| Jelajah warung dan menu | Halaman kasir | Papan dapur langsung (Laravel Reverb) |
+| Keranjang dan pemesanan | Data contoh dengan foto | Kelola menu, jam buka, dan staf oleh pemilik |
+| Tiket antrean dengan pembaruan otomatis | Papan dapur (tampilan statis sudah ada) | Pencarian dan filter, QR warung |
+| Login staf berbasis peran | | Uji end-to-end (Playwright) |
+| Pembatalan otomatis pesanan | | |
+
+## Mulai cepat
+
+Butuh PHP 8.4, Composer, Node 22.12+, dan MySQL 8 (detail di [Syarat](#syarat)).
+
+```bash
+git clone https://github.com/ahmdhzq/laku-webapp.git
+cd laku-webapp
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
+
+Isi `SEED_STAFF_PASSWORD` dan sambungan MySQL di `.env`, buat basis data `laku`, lalu:
+
+```bash
+php artisan migrate:fresh --seed
+npm run dev          # terminal 1
+php artisan serve    # terminal 2
+```
+
+Buka <http://localhost:8000>. Langkah rinci ada di [Menjalankan pertama kali](#menjalankan-pertama-kali).
 
 ## Syarat
 
@@ -22,7 +101,7 @@ Anggota tim: mulai dari [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md).
 
 Ketik tiap perintah satu per satu di Terminal (Mac) atau PowerShell (Windows).
 
-**Basis data MySQL wajib untuk semua anggota** dan harus menyala saat aplikasi dijalankan. `mysql --version` sering
+**Basis data MySQL** wajib dan harus menyala saat aplikasi dijalankan. `mysql --version` sering
 tidak dikenali (misalnya bila memakai DBngin). Itu tidak apa-apa: cek versinya setelah [langkah 5](#5-buat-basis-data-laku)
 dengan perintah ini, yang hasilnya angka 8 atau lebih besar (MariaDB: 10.11 atau lebih besar, diikuti kata
 `MariaDB`):
@@ -37,94 +116,26 @@ php artisan tinker --execute="echo DB::scalar('select version()');"
 `composer test`). `zip` disarankan untuk Composer. Sebagian besar sudah aktif di PHP. Setelah mengambil kode,
 `composer check-platform-reqs` menunjukkan bila ada yang kurang.
 
-Selain itu pasang [GitHub Desktop](https://desktop.github.com) untuk mengambil kode dan membuat PR, serta
-[VS Code](https://code.visualstudio.com) untuk mengedit berkas.
+Belum punya alatnya? Ikuti [panduan memasang alat](docs/PEMASANGAN-ALAT.md) untuk Mac dan Windows.
 
-## Sudah punya setup sendiri? Boleh pakai apa saja
-
-Pakai alat apa saja asalkan semua syarat di atas terpenuhi, misalnya Laravel Herd, Laragon, XAMPP atau MAMP (bila
-PHP-nya 8.4 atau lebih baru), Homebrew, atau Docker (proyek ini tidak menyertakan Sail; jangan menambahkannya). Yang
+Sudah punya setup sendiri? Pakai alat apa saja asalkan semua syarat di atas terpenuhi, misalnya Laravel Herd, Laragon,
+XAMPP atau MAMP (bila PHP-nya 8.4 atau lebih baru), Homebrew, atau Docker (proyek ini tidak menyertakan Sail). Yang
 penting `php -v` di terminal menunjuk ke PHP 8.4, bukan PHP lama yang juga terpasang, dan MySQL atau MariaDB menyala.
-Kalau semua perintah cek sudah sesuai, langsung ke [Menjalankan pertama kali](#menjalankan-pertama-kali).
-
-## Belum punya apa-apa? Cara paling mudah
-
-Ikuti **satu** bagian sesuai laptopmu. Nama tombol di aplikasi bisa sedikit berbeda antar versi.
-
-### Mac
-
-Syarat Laravel Herd: Mac dengan chip Apple (M1 atau lebih baru) dan macOS 14.6 ke atas. Cek di menu  >
-**About This Mac**. Mac Intel atau macOS lama: lihat [Mac Intel](#mac-intel-atau-macos-lama).
-
-1. Pasang [GitHub Desktop](https://desktop.github.com), buka, lalu masuk dengan akun GitHub-mu.
-2. Pasang [VS Code](https://code.visualstudio.com).
-3. Pasang [Laravel Herd](https://herd.laravel.com): unduh, seret ke folder Applications, buka, ikuti sampai selesai
-   (akan meminta kata sandi Mac). Herd memasang PHP, Composer, dan Node. Herd versi gratis **tidak** berisi MySQL.
-4. Pilih PHP 8.4: di Herd buka **Settings > Runtimes > PHP**, pasang 8.4, lalu pilih 8.4 dari ikon Herd di bilah menu.
-5. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
-6. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
-7. Buka **Terminal** (tekan Command + Spasi, ketik `Terminal`, Enter), lalu cek semua [syarat](#syarat).
-
-#### Mac Intel atau macOS lama
-
-Herd tidak mendukungnya. Sebagai ganti langkah 3 dan 4, pasang [Homebrew](https://brew.sh), lalu jalankan:
-
-```bash
-brew install php composer node
-```
-
-DBngin dan TablePlus tetap dipakai. Kalau gagal, kabari Haziq.
-
-### Windows 10 atau lebih baru
-
-1. Pasang [GitHub Desktop](https://desktop.github.com), buka, lalu masuk dengan akun GitHub-mu.
-2. Pasang [VS Code](https://code.visualstudio.com).
-3. Pasang [Git for Windows](https://git-scm.com/download/win): tekan **Next** sampai selesai.
-4. Pasang [Laravel Herd untuk Windows](https://herd.laravel.com/windows) sebagai administrator, buka, ikuti sampai
-   selesai. Herd memasang PHP, Composer, dan Node. Herd versi gratis **tidak** berisi MySQL.
-5. Pilih PHP 8.4: buka pengaturan Herd, tab **PHP**, pasang 8.4, lalu pilih 8.4 dari menu ikon Herd di pojok kanan
-   bawah layar.
-6. Pasang [DBngin](https://dbngin.com) (MySQL gratis). Buka, tekan **+**, pilih **MySQL**, tekan **Create**, lalu **Start**.
-7. Pasang [TablePlus](https://tableplus.com/download) untuk membuat basis data. Versi gratisnya cukup.
-8. Tutup semua jendela terminal, buka **PowerShell** (tombol Windows, ketik `PowerShell`, Enter), lalu cek semua
-   [syarat](#syarat).
-
-#### Windows: pengganti bila Herd gagal
-
-Pakai [Laragon](https://laragon.org/download/) edisi **Full**. Isinya sudah termasuk PHP, MySQL, Composer, Node, dan
-Git, jadi Herd dan DBngin tidak diperlukan. Untuk tugas kuliah (non-komersial) boleh tanpa lisensi, hanya muncul
-pengingat saat dibuka.
-
-1. Pasang dan buka Laragon, lalu tekan **Start All** (ini menyalakan MySQL).
-2. Buka menu Laragon > **Tools > Path > Add Laragon to Path**, lalu tutup dan buka lagi PowerShell.
-3. Kalau `php -v` menunjukkan versi di bawah 8.4: tambahkan lewat **Menu > Tools > Quick add**, lalu pilih versi itu
-   di menu **PHP > Version**.
-
-Hasil cek belum sesuai?
-
-- `node -v` lebih lama dari v22.12 (di Herd): jalankan `herd node:install 24`, lalu `nvm use 24`.
-- `git --version` di Mac menawarkan memasang *command line developer tools*: tekan **Install**.
-- Muncul "command not found" atau "is not recognized": tutup terminal, buka lagi. Masih muncul? Alat itu belum
-  terpasang.
 
 ## Menjalankan pertama kali
 
-Terima dulu undangan repo dari Haziq.
+### 1. Ambil kode
 
-### 1. Ambil kode dengan GitHub Desktop
+```bash
+git clone https://github.com/ahmdhzq/laku-webapp.git
+```
 
-1. Menu **File > Clone repository**, tab **GitHub.com**.
-2. Pilih **laku-webapp**. Tidak ada di daftar? Undangan belum diterima, atau akun yang masuk salah.
-3. Di **Local path**, tekan **Choose** dan pilih folder yang mudah dicari, misalnya Documents (hindari folder
-   OneDrive atau iCloud).
-4. Tekan **Clone**.
+Lebih suka aplikasi? Di GitHub Desktop pilih **File > Clone repository**, tab **GitHub.com** atau **URL**. Simpan di
+folder yang mudah dicari, misalnya Documents (hindari folder OneDrive atau iCloud).
 
 ### 2. Buka terminal di folder proyek
 
-Cara termudah: di GitHub Desktop pilih menu **Repository > Open in Terminal** (Mac) atau **Open in PowerShell**
-(Windows; nama menu mengikuti terminal yang dipilih di **Options > Integrations**).
-
-Cara manual: buka Terminal atau PowerShell, ketik `cd ` (dengan spasi), seret folder `laku-webapp` ke jendela itu,
+Buka Terminal atau PowerShell atau PowerShell, ketik `cd ` (dengan spasi), seret folder `laku-webapp` ke jendela itu,
 lalu tekan Enter. Contoh bila folder ada di Documents:
 
 ```bash
@@ -247,11 +258,11 @@ DB_CONNECTION=mysql DB_DATABASE=laku_test vendor/bin/pest --group=mysql
 | `POST /pesanan/{order:ulid}/batal` | `order.cancel` | Batalkan saat menunggu |
 | `GET /tiket?tab=aktif\|riwayat` | `tickets.index` | Tiket saya |
 | `GET /masuk`, `POST /masuk`, `POST /keluar` | `login`, `login.store`, `logout` | Autentikasi staf (5/menit) |
-| `GET /kasir` | `kasir.index` | Kasir (kerangka) |
+| `GET /kasir` | `kasir.index` | Kasir |
 | `POST /kasir/pesanan/{order}/konfirmasi` | `kasir.confirm` | Kerangka |
 | `POST /kasir/pesanan/{order}/batal` | `kasir.cancel` | Kerangka |
 | `POST /kasir/pesanan/{order}/selesai` | `kasir.complete` | Kerangka |
-| `GET /dapur` | `dapur.index` | Papan dapur (kerangka) |
+| `GET /dapur` | `dapur.index` | Papan dapur (tampilan statis) |
 | `POST /dapur/pesanan/{order}/siap` | `dapur.ready` | Tandai siap (berfungsi) |
 | `resource /owner/menu`, `POST /owner/menu/{menu}/toggle` | `owner.menu.*` | Fase 2 (501) |
 | `GET/PUT /owner/jam-buka` | `owner.hours.edit/update` | Fase 2 (501) |
@@ -260,3 +271,19 @@ DB_CONNECTION=mysql DB_DATABASE=laku_test vendor/bin/pest --group=mysql
 | `GET /cari?q=` | `search` | Fase 2 (501) |
 | `GET /scan` | `scan` | Fase 3 (501) |
 | `resource /admin/warung` | `admin.umkm.*` | Fase 3 (501) |
+
+## Kontribusi
+
+Aturan kerja ada di [`CLAUDE.md`](CLAUDE.md) dan [`docs/PANDUAN-TIM.md`](docs/PANDUAN-TIM.md): satu PR per fitur,
+pesan commit bergaya Conventional Commits, serta `composer lint` dan `composer test` harus lulus. Definisi produk ada di
+[`docs/PROJECT.md`](docs/PROJECT.md), dan acuan tiap fitur di [`docs/features/`](docs/features/README.md).
+
+## Tim
+
+| Nama | Peran |
+|---|---|
+| Haziq | Arsitektur, backend, dan integrasi |
+| Irsyad | Halaman kasir |
+| Jendriadi | Tampilan jelajah warung, keranjang, dan pemesanan |
+| Bintang | Tampilan tiket pelanggan dan papan dapur |
+| Lovita | Data contoh, pengujian manual, dan dokumentasi |
