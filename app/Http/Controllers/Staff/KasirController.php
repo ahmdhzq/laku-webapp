@@ -2,43 +2,75 @@
 
 namespace App\Http\Controllers\Staff;
 
+use App\Actions\Orders\CancelOrder;
+use App\Actions\Orders\CompleteOrder;
+use App\Actions\Orders\ConfirmPayment;
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-/**
- * Kerangka. Isi sesuai docs/features/kasir.md: ambil data dengan Order::forUmkm(...), ubah status
- * hanya lewat ConfirmPayment, CompleteOrder, dan CancelOrder di app/Actions/Orders.
- */
 class KasirController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        // TODO(fitur-kasir): daftar menunggu konfirmasi, dimasak, dan siap diambil milik warung kasir.
-        return view('staff.kasir.index');
+        $orders = Order::query()
+            ->forUmkm($request->user()->umkm_id)
+            ->where('business_date', today())
+            ->with(['items', 'umkm']);
+
+        return view('staff.kasir.index', [
+            'awaiting' => (clone $orders)
+                ->where('status', OrderStatus::AwaitingConfirmation)
+                ->orderBy('placed_at')
+                ->get(),
+            'cooking' => (clone $orders)
+                ->where('status', OrderStatus::Cooking)
+                ->orderBy('queue_number')
+                ->get(),
+            'ready' => (clone $orders)
+                ->where('status', OrderStatus::ReadyForPickup)
+                ->orderBy('queue_number')
+                ->get(),
+        ]);
     }
 
-    public function confirm(Order $order): never
+    public function confirm(Request $request, Order $order, ConfirmPayment $confirmPayment): RedirectResponse
     {
         $this->authorize('manage', $order);
 
-        // TODO(fitur-kasir): panggil ConfirmPayment::handle($order, auth()->user()).
-        abort(501);
+        $confirmPayment->handle($order, $request->user());
+
+        return back()->with('status', "Pesanan {$order->payment_code} dikonfirmasi dengan nomor antrean {$order->queueCode}.");
     }
 
-    public function cancel(Order $order): never
+    public function cancel(Request $request, Order $order, CancelOrder $cancelOrder): RedirectResponse
     {
         $this->authorize('manage', $order);
 
-        // TODO(fitur-kasir): validasi cancel_reason lalu panggil CancelOrder::handle(...).
-        abort(501);
+        $validated = $request->validate([
+            'cancel_reason' => [
+                Rule::requiredIf($order->status === OrderStatus::Cooking),
+                'nullable',
+                'string',
+                'max:255',
+            ],
+        ]);
+
+        $cancelOrder->handle($order, $request->user(), $validated['cancel_reason'] ?? null, 'staff');
+
+        return back()->with('status', "Pesanan {$order->payment_code} dibatalkan.");
     }
 
-    public function complete(Order $order): never
+    public function complete(Request $request, Order $order, CompleteOrder $completeOrder): RedirectResponse
     {
         $this->authorize('manage', $order);
 
-        // TODO(fitur-kasir): panggil CompleteOrder::handle($order, auth()->user()).
-        abort(501);
+        $completeOrder->handle($order, $request->user());
+
+        return back()->with('status', "Pesanan {$order->queueCode} selesai.");
     }
 }
